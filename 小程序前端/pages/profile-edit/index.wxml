@@ -1,0 +1,55 @@
+<view class="page stack profile-page">
+  <view wx:if="{{loading}}" class="note">正在加载个人资料…</view>
+  <view wx:elif="{{loadError}}" class="state">
+    <text>{{loadError}}</text>
+    <button class="button button-small" bindtap="load">重新加载</button>
+  </view>
+  <block wx:else>
+    <view class="card profile-card">
+      <button class="avatar-picker" open-type="chooseAvatar" bindchooseavatar="chooseAvatar" disabled="{{saving}}" hover-class="tap-hover" aria-label="更换头像">
+        <image wx:if="{{avatar}}" class="profile-avatar" src="{{avatar}}" mode="aspectFill" />
+        <view wx:else class="profile-avatar avatar-empty">客</view>
+        <text>更换头像</text>
+      </button>
+      <view class="profile-field">
+        <label for="display-id">顾客 ID</label>
+        <input id="display-id" value="{{displayId}}" maxlength="20" placeholder="请输入顾客 ID" disabled="{{saving}}"
+          bindinput="changeId" bindconfirm="save" confirm-type="done" />
+      </view>
+      <view class="secondary">可使用 1 至 20 个汉字、字母、数字、下划线或短横线。修改 ID 不会更换登录手机号。</view>
+      <view class="profile-field">
+        <label>生日</label>
+        <picker mode="date" value="{{birthday || '1995-01-01'}}" start="1900-01-01" end="{{today}}" disabled="{{saving}}" bindchange="changeBirthday">
+          <view class="row-between picker-value"><text>{{birthday || '请选择生日'}}</text><view class="arrow"></view></view>
+        </picker>
+      </view>
+      <view class="row-between">
+        <view class="secondary">生日用于门店生日提醒与 80 元生日优惠券领取。</view>
+        <button wx:if="{{birthday}}" class="link-button" bindtap="clearBirthday" disabled="{{saving}}" hover-class="tap-hover">清空</button>
+      </view>
+    </view>
+    <view class="card profile-card">
+      <view class="section-title">手机号</view>
+      <block wx:if="{{phoneBound}}">
+        <view class="profile-field"><label>已绑定</label><view class="picker-value">{{phoneMasked || '手机号已绑定'}}</view></view>
+        <view class="secondary">手机号注册登录的顾客无需再绑定。如需换绑请联系门店。</view>
+      </block>
+      <block wx:else>
+        <view class="profile-field">
+          <label for="bind-phone">手机号</label>
+          <input id="bind-phone" type="number" maxlength="11" value="{{phone}}" placeholder="请输入 11 位手机号" disabled="{{binding}}" bindinput="inputPhone" />
+        </view>
+        <view class="profile-field">
+          <label for="bind-code">验证码</label>
+          <input id="bind-code" type="number" maxlength="6" value="{{code}}" placeholder="6 位验证码" disabled="{{binding}}" bindinput="inputCode" />
+          <button class="link-button" bindtap="sendBindCode" disabled="{{sending || countdown > 0 || binding}}" hover-class="tap-hover">{{countdown ? countdown + 's 后重发' : '获取验证码'}}</button>
+        </view>
+        <view wx:if="{{notice}}" class="secondary">{{notice}}</view>
+        <button class="button button-secondary" bindtap="bindPhone" loading="{{binding}}" disabled="{{binding}}" hover-class="button-hover">绑定手机号</button>
+      </block>
+    </view>
+    <view wx:if="{{error}}" class="profile-error" aria-role="alert">{{error}}</view>
+    <button class="button" bindtap="save" disabled="{{saving}}" loading="{{saving}}" hover-class="button-hover">保存</button>
+    <navigator wx:if="{{!saving}}" class="button button-secondary" open-type="navigateBack" hover-class="button-hover">取消</navigator>
+  </block>
+</view>

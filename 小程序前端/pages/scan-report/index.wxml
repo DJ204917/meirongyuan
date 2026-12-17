@@ -1,0 +1,43 @@
+<view wx:if="{{report}}" class="page stack">
+  <view class="card report-hero">
+    <view class="row-between"><text>肤 质 结 论</text><text wx:if="{{!live}}" class="pill">示例报告</text></view>
+    <view class="title report-hero-title">{{report.type}}<text class="report-hero-confidence">置信度 {{report.confidence}}%</text></view>
+    <view wx:if="{{report.summary}}" class="report-hero-small">{{report.summary}}</view>
+  </view>
+  <view class="card report-block">
+    <view class="row-between"><view class="section-title">检出问题项</view><text class="caption">{{report.issueCount}} 项</text></view>
+    <view wx:if="{{report.issueCount}}" class="report-issues"><text wx:for="{{report.issueTexts}}" wx:key="*this" class="pill">{{item}}</text></view>
+    <view wx:else class="caption report-empty">本次未检出问题项</view>
+  </view>
+  <view wx:if="{{report.water != null || report.collagen}}" class="card report-block">
+    <view class="row-between"><view class="section-title">量化参考</view><text class="caption">区间估算</text></view>
+    <view wx:if="{{report.water != null}}" class="report-metric">
+      <view class="row-between"><text>皮肤水分</text><text><text class="price">{{report.water}}%</text> <text class="caption">{{report.waterLabel}}</text></text></view>
+      <view class="metric-bar"><view class="metric-fill" style="width: {{report.water}}%"></view></view>
+    </view>
+    <view wx:if="{{report.collagen}}" class="report-metric">
+      <view class="row-between"><text>胶原状态</text><text>{{report.collagen}}</text></view>
+      <view class="metric-bar"><view class="metric-fill metric-fill-collagen" style="width: {{report.collagenPct}}%"></view></view>
+    </view>
+  </view>
+  <view wx:if="{{report.advice}}" class="note"><view class="section-title">护理建议</view><view>{{report.advice}}</view></view>
+  <view class="caption">{{live ? '本报告由 AI 图像分析生成，仅供参考，不作为医疗诊断依据。' : '以上为示例数据，仅供体验。'}}</view>
+  <view wx:if="{{report.others}}" class="caption">其余维度：{{report.others}}</view>
+  <view class="card report-compare">
+    <view wx:if="{{comparison}}" class="row-between">
+      <view><view class="report-compare-title">与上次（{{comparison.date}}）对比</view><view class="caption">{{comparison.subtitle}}</view></view>
+      <view class="report-compare-water"><view class="price">水分 {{comparison.delta >= 0 ? '+' : ''}}{{comparison.delta}}</view><view class="caption">{{comparison.water}}% → {{report.water}}%</view></view>
+    </view>
+    <view wx:else>
+      <view class="report-compare-title">与上次对比</view>
+      <view class="caption">本次是第一次检测，无法对比</view>
+    </view>
+  </view>
+  <button wx:if="{{project}}" class="button" bindtap="configure" hover-class="button-hover">{{live ? '按检测结果选项目' : '按示例结果选项目'}}</button>
+  <button wx:if="{{live}}" class="button button-secondary" bindtap="remove" loading="{{deleting}}" hover-class="button-hover">删除这份报告</button>
+</view>
+<view wx:else class="page state">
+  <view class="section-title">{{loading ? '正在加载报告…' : error || '未找到这份报告'}}</view>
+  <button wx:if="{{error}}" class="button button-small button-secondary" bindtap="refresh">重试</button>
+  <navigator class="button button-small" url="/pages/scan-history/index">查看面诊记录</navigator>
+</view>

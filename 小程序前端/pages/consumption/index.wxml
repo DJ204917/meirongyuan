@@ -1,0 +1,8 @@
+<import src="../../templates/consumption.wxml" />
+<view class="page stack">
+  <view class="row-between"><view class="section-title">护理消耗</view><view wx:if="{{preview}}" class="pill">演示流水</view></view>
+  <view wx:if="{{error}}" class="note">{{error}} <button class="button button-small" bindtap="retry">重试</button></view>
+  <view wx:if="{{loading}}" class="caption">加载中…</view>
+  <template wx:if="{{items.length || (!error && !loading)}}" is="consumption" data="{{items: items}}" />
+  <button wx:if="{{hasMore}}" class="button button-small button-secondary" bindtap="more" disabled="{{loading}}">加载更多</button>
+</view>

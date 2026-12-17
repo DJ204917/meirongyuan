@@ -1,0 +1,36 @@
+<view class="page stack staff-page">
+  <view wx:if="{{error}}" class="note">{{error}}<button class="button button-small" bindtap="refresh">重试</button></view>
+  <view wx:if="{{loading}}" class="caption">加载中…</view>
+  <block wx:if="{{tab === 'followups'}}">
+    <view class="filters">
+      <view wx:for="{{filters}}" wx:key="id" class="{{filter === item.id || (!filter && index === 0) ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="changeFilter">{{item.label}} <text>{{item.count}}</text></view>
+    </view>
+    <view wx:for="{{items}}" wx:key="id" class="card staff-panel follow-card {{highlight === item.id ? 'highlight' : ''}}">
+      <view class="row-between"><view class="strong">{{item.customerId || item.name}}　<text class="pill {{item.type === 'card' ? 'card-tag' : item.type}}">{{item.tag}}</text></view><text class="caption">{{item.date || item.title}}</text></view>
+      <view class="caption detail">{{item.date ? item.title : item.note}}</view>
+      <view class="follow-actions">
+        <button class="button button-secondary button-small" bindtap="log" data-id="{{item.id}}" data-action="contacted">记一笔</button>
+        <button class="button button-small" bindtap="notify" data-id="{{item.id}}" disabled="{{item.notifiedToday}}">{{item.notifiedToday ? '今日已提醒' : '提醒'}}</button>
+      </view>
+      <view class="follow-meta">
+        <text class="caption">服务人 {{item.staff || '未分配'}}</text>
+        <text class="caption" bindtap="log" data-id="{{item.id}}" data-action="ignored">忽略</text>
+      </view>
+    </view>
+    <view wx:if="{{!items.length && !loading && !error}}" class="card staff-panel caption">当前分类暂无待跟进事项</view>
+    <view wx:if="{{week}}" class="note">
+      <view class="strong">本周跟进情况</view>
+      <view class="row-between"><view class="caption">已联系 {{week.contacted}} 人<text wx:if="{{week.visits != null}}"> · 到店 {{week.visits}} 人</text><text wx:if="{{week.cards != null}}"> · 转化 {{week.cards}} 张次卡</text></view>
+        <text wx:if="{{week.rate}}" class="link">到店率 {{week.rate}}</text></view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="section-title">待到店订单</view>
+    <view class="card">
+      <view wx:for="{{appointments}}" wx:key="orderNo" class="staff-line row-between">
+        <view>{{item.customerId || item.memberName}} · {{item.projectName}}<view class="caption">下单 {{item.createdText}}</view></view><text class="pill">{{item.statusText}}</text>
+      </view>
+      <view wx:if="{{!appointments.length && !loading}}" class="caption staff-line">暂无待到店订单</view>
+    </view>
+  </block>
+</view>

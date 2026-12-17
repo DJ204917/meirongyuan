@@ -1,0 +1,55 @@
+<view class="page stack visit-page">
+  <view wx:if="{{loading}}" class="caption">正在加载预约信息…</view>
+  <view wx:if="{{error}}" class="note">{{error}} <button class="button button-small" bindtap="refresh">重试</button></view>
+
+  <block wx:if="{{appointment}}">
+    <view class="card visit-active">
+      <view class="row-between">
+        <text class="section-title">当前到店预约</text>
+        <text class="pill {{appointment.past ? 'pill-past' : ''}}">{{appointment.past ? '预约日已过' : '待到店'}}</text>
+      </view>
+      <view class="visit-when">{{appointment.visit_date}} · {{appointment.slot_name}}</view>
+      <view class="visit-store">{{appointment.store_name}}</view>
+      <view wx:if="{{appointment.note}}" class="caption visit-note">备注：{{appointment.note}}</view>
+      <button class="button button-secondary visit-cancel" hover-class="button-hover" loading="{{cancelling}}" disabled="{{cancelling}}" bindtap="cancel">取消预约</button>
+      <view class="caption action-caption">取消后可重新选择门店、日期与时段</view>
+    </view>
+    <view class="note">门店已收到您的到店安排，会按预约时段提前准备。如需改期，请先取消当前预约。</view>
+  </block>
+
+  <block wx:else>
+    <view class="visit-intro">
+      <view class="title">预约到店</view>
+      <view class="secondary">选择门店、日期与时段，提交后门店会收到跟进安排。无需填写手机号，沿用您的会员档案。</view>
+    </view>
+    <view wx:if="{{stores.length}}" class="card visit-form">
+      <picker class="visit-field" range="{{stores}}" range-key="name" value="{{storeIndex}}" bindchange="chooseStore">
+        <view class="row-between">
+          <text class="field-label">服务门店</text>
+          <view class="field-value">{{stores[storeIndex].name}}<view class="arrow"></view></view>
+        </view>
+      </picker>
+      <picker class="visit-field" mode="date" value="{{visitDate}}" start="{{minDate}}" end="{{maxDate}}" bindchange="chooseDate">
+        <view class="row-between">
+          <text class="field-label">到店日期</text>
+          <view class="field-value">{{visitDate}}<view class="arrow"></view></view>
+        </view>
+      </picker>
+      <view class="visit-field visit-field-block">
+        <text class="field-label">到店时段</text>
+        <view class="slot-row">
+          <view wx:for="{{slots}}" wx:key="id" class="slot {{slot === item.id ? 'slot-on' : ''}}" hover-class="tap-hover" data-id="{{item.id}}" bindtap="chooseSlot">{{item.name}}</view>
+        </view>
+      </view>
+      <view class="visit-field visit-field-block">
+        <text class="field-label">备注（可选，{{note.length}}/100）</text>
+        <input class="visit-input" value="{{note}}" maxlength="100" placeholder="如护理偏好、到店人数" placeholder-class="visit-ph" bindinput="setNote" />
+      </view>
+    </view>
+    <block wx:if="{{stores.length}}">
+      <button class="button" hover-class="button-hover" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">提交预约</button>
+      <view class="caption action-caption">可预约今天起 30 天内的到店时段</view>
+    </block>
+    <view wx:if="{{!stores.length && !loading && !error}}" class="card state">暂无可预约的营业门店</view>
+  </block>
+</view>

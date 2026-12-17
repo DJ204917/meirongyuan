@@ -1,0 +1,1 @@
+ALTER TABLE pay_log ADD COLUMN reason VARCHAR(80) NULL AFTER is_simulated;

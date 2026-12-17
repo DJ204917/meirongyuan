@@ -1,0 +1,76 @@
+<import src="../../templates/consumption.wxml" />
+<view class="page stack">
+  <view wx:if="{{loading}}" class="caption">正在加载卡包…</view>
+  <view wx:if="{{error}}" class="note">{{error}} <button class="button button-small" bindtap="refresh">重试</button></view>
+  <view wx:if="{{preview && stored}}" class="card balance-card dark-card">
+    <view class="row-between"><text>储 值 卡</text><text class="pill">全门店通用</text></view>
+    <view class="balance-value">¥{{stored.balance}}</view>
+    <view class="row-between balance-meta"><text>卡号 {{stored.number}}</text><text>有效期至 {{stored.expires}}</text></view>
+  </view>
+  <view wx:if="{{preview && sessions}}" class="card balance-card session-card">
+    <view class="row-between"><text>次数卡 · {{sessions.name}}</text><text class="pill">剩 {{sessions.remaining}} 次</text></view>
+    <view class="balance-value">{{sessions.remaining}} <text>/ {{sessions.total}} 次</text></view>
+    <view class="row-between balance-meta"><text>购买日 {{sessions.purchased}}</text><text>有效期至 {{sessions.expires}}</text></view>
+    <navigator wx:if="{{sessionsLow}}" class="low-row" url="/pages/member-benefit/index" hover-class="tap-hover"><text class="pill low-pill">次数不足 · 可续卡</text><view class="arrow"></view></navigator>
+    <button wx:if="{{sessionsCanUse}}" class="button use-button" data-cardid="{{sessionUseId}}" bindtap="openUse" hover-class="button-hover">去使用</button>
+  </view>
+  <view wx:for="{{demoCards}}" wx:key="id" class="card balance-card session-card">
+    <view class="row-between"><text>次数卡 · {{item.top_name}}</text><text class="pill">剩 {{item.remain_times}} 次</text></view>
+    <view class="balance-value">{{item.remain_times}} <text>/ {{item.total_times}} 次</text></view>
+    <view class="row-between balance-meta"><text>卡号 {{item.card_no}}</text><text>{{item.expire_at || '长期有效'}}</text></view>
+    <navigator wx:if="{{item.low}}" class="low-row" url="/pages/member-benefit/index" hover-class="tap-hover"><text class="pill low-pill">次数不足 · 可续卡</text><view class="arrow"></view></navigator>
+    <button wx:if="{{item.canUse}}" class="button use-button" data-cardid="{{item.id}}" bindtap="openUse" hover-class="button-hover">去使用</button>
+  </view>
+  <block wx:if="{{!preview}}">
+    <view wx:if="{{!hasStoredCard && !loading}}" class="card balance-card dark-card first-card">
+      <view class="row-between"><text>储 值 卡</text><text class="pill">全门店通用</text></view>
+      <view class="balance-value">¥0.00</view>
+      <view class="balance-meta">首次充值将自动开通长期有效的通用储值卡</view>
+      <button class="button button-secondary recharge-button" bindtap="openRecharge">充值并开通</button>
+    </view>
+    <view wx:for="{{cards}}" wx:key="id" class="card balance-card {{item.card_type == 1 ? 'dark-card' : 'session-card'}}">
+      <view class="row-between"><text>{{item.card_type == 1 ? '储值卡' : '次数卡'}} {{item.project_name || item.top_name}}</text><text class="pill">{{item.scope}}</text></view>
+      <view wx:if="{{item.card_type == 1}}" class="balance-value">¥{{item.balance}} <text>赠送 ¥{{item.gift_balance}}</text></view>
+      <view wx:else class="balance-value">{{item.remain_times}} <text>/ {{item.total_times}} 次</text></view>
+      <view class="row-between balance-meta"><text>卡号 {{item.card_no}}</text><text>{{item.expire_at || '长期有效'}}</text></view>
+      <navigator wx:if="{{item.low}}" class="low-row" url="/pages/member-benefit/index" hover-class="tap-hover"><text class="pill low-pill">次数不足 · 可续卡</text><view class="arrow"></view></navigator>
+      <button wx:if="{{item.card_type == 1 && item.status == 1}}" class="button button-secondary recharge-button" data-cardid="{{item.id}}" bindtap="openRecharge">充值</button>
+      <button wx:if="{{item.canUse}}" class="button use-button" data-cardid="{{item.id}}" bindtap="openUse" hover-class="button-hover">去使用</button>
+    </view>
+    <view wx:if="{{!cards.length && !loading && !error}}" class="card state">卡包暂无会员卡</view>
+  </block>
+  <view class="row-between"><view class="section-title">最近消耗记录</view><navigator class="caption" url="/pages/consumption/index" hover-class="tap-hover">查看全部 ›</navigator></view>
+  <template is="consumption" data="{{items: consumption}}" />
+  <view wx:if="{{preview}}" class="caption card-note">门店、护理师和时间均可查看 · 演示流水</view>
+  <view wx:if="{{preview}}" class="note">{{cardNote}}</view>
+</view>
+<view wx:if="{{showRecharge}}" class="recharge-mask" catchtap="closeRecharge">
+  <view class="card recharge-sheet" catchtap="stopTap">
+    <view class="row-between"><text class="section-title">储值卡充值</text><text class="caption" bindtap="closeRecharge">关闭</text></view>
+    <view class="caption">自选 ¥1–¥5,000，只增加本金。首次充值自动开通全门店通用、长期有效的储值卡。</view>
+    <input class="recharge-input" type="digit" value="{{rechargeAmount}}" bindinput="setRechargeAmount" placeholder="输入充值金额" />
+    <button class="button" loading="{{recharging}}" disabled="{{recharging}}" bindtap="submitRecharge">确认模拟充值</button>
+  </view>
+</view>
+<view wx:if="{{useSheet}}" class="recharge-mask" catchtap="closeUse">
+  <view class="card use-sheet" catchtap="stopTap">
+    <view class="row-between"><text class="section-title">次卡扣次</text><text class="caption" bindtap="closeUse">关闭</text></view>
+    <view class="row-between"><text>{{useSheet.name}}</text><text class="pill">剩 {{useSheet.remain_times}} 次</text></view>
+    <view wx:if="{{useExpired}}" class="use-expired">
+      <view class="section-title">凭证已过期</view>
+      <view class="caption">刷新后获取新的扣次凭证</view>
+    </view>
+    <block wx:else>
+      <view class="qr" role="img" aria-label="次卡扣次二维码">
+        <view wx:for="{{useRows}}" wx:key="index" wx:for-item="row" class="qr-row">
+          <view wx:for="{{row.modules}}" wx:key="index" wx:for-item="module" class="qr-pixel {{module.dark ? 'qr-dark' : ''}}"></view>
+        </view>
+      </view>
+      <view class="caption use-hint">到店出示此码，门店确认后扣 1 次</view>
+      <view class="use-clock">剩余 {{useClock}}</view>
+    </block>
+    <view class="caption use-code">凭证码 {{useSheet.code}}</view>
+    <button class="button" loading="{{useBusy}}" disabled="{{useBusy}}" bindtap="refreshUse" hover-class="button-hover">刷新凭证</button>
+    <button class="button button-secondary" bindtap="copyUseCode" hover-class="button-hover">复制凭证码</button>
+  </view>
+</view>

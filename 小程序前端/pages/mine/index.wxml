@@ -1,0 +1,62 @@
+<view class="page stack mine-page">
+  <view wx:if="{{loading}}" class="note">正在加载会员资料…</view>
+  <view wx:if="{{error}}" class="note stack"><text>{{error}}</text><button class="button button-small" bindtap="loadProfile">重试</button></view>
+  <navigator wx:if="{{member}}" class="mine-heading" url="/pages/profile-edit/index" hover-class="tap-hover" aria-label="编辑头像和顾客 ID">
+    <image wx:if="{{member.avatar}}" class="mine-avatar" src="{{member.avatar}}" mode="aspectFill" />
+    <view wx:else class="mine-avatar mine-avatar-text">客</view>
+    <view class="mine-identity">
+      <view class="mine-name"><text class="mine-id-label">ID</text>{{member.displayId}}</view>
+      <view wx:if="{{member.name && member.name !== member.displayId && member.name !== '手机顾客' && member.name !== '微信顾客'}}" class="mine-mobile">{{member.name}}</view>
+      <view wx:if="{{member.level}}" class="pill">{{member.level}}</view>
+      <view class="mine-mobile">{{member.mobile}}</view>
+    </view>
+    <view class="mine-edit">编辑资料<view class="arrow"></view></view>
+  </navigator>
+  <view wx:if="{{member && preview}}" class="card mine-balances">
+    <navigator url="/pages/cards/index"><view class="mine-balance">¥{{member.storedCard.balance}}</view><view class="caption">储值余额</view></navigator>
+    <navigator url="/pages/cards/index"><view class="mine-balance">{{member.sessionCard.remaining}} 次</view><view class="caption">面部护理次卡</view></navigator>
+    <navigator url="/pages/points-mall/index"><view class="mine-balance">{{overview.points}}</view><view class="caption">可用积分</view></navigator>
+  </view>
+  <view wx:if="{{member && !preview}}" class="card mine-balances mine-live-balances">
+    <navigator url="/pages/cards/index"><view class="mine-balance">¥{{member.storedCard.balance}}</view><view class="caption">储值余额</view><view class="caption">赠送 ¥{{overview.gift}}</view></navigator>
+    <navigator url="/pages/cards/index"><view class="mine-balance">{{member.sessionCard.remaining}} 次</view><view class="caption">剩余次数</view></navigator>
+    <navigator url="/pages/points-mall/index"><view class="mine-balance">{{overview.points}}</view><view class="caption">可用积分</view></navigator>
+  </view>
+  <view wx:if="{{member}}" class="card mine-functions">
+    <navigator wx:for="{{todos}}" wx:key="id" class="mine-function row-between" url="{{item.url}}" hover-class="tap-hover">
+      <view class="function-name">{{item.name}}</view><view class="caption">{{item.count}} 笔</view><view class="arrow"></view>
+    </navigator>
+  </view>
+  <view wx:if="{{birthdayBanner}}" class="note due-banner">
+    <view>生日券已发放：{{birthdayBanner.amountText}} 元无门槛生日优惠券，有效期至 {{birthdayBanner.expireText}}（生日当天 24 点）。</view>
+    <button class="button button-small" bindtap="openBirthdayCoupons" hover-class="button-hover">查看优惠券</button>
+  </view>
+  <view wx:if="{{reminder}}" class="note due-banner">
+    <view>面诊预约已到期（{{reminder.due_date}} · {{reminder.store_name}}），建议尽快复查。</view>
+    <navigator class="button button-small" url="/pages/scan-history/index" hover-class="button-hover">查看面诊记录</navigator>
+  </view>
+  <view wx:if="{{message}}" class="note due-banner">
+    <view>{{message.title}}：{{message.body}}</view>
+    <button class="button button-small" bindtap="openMessage" hover-class="button-hover">查看消息</button>
+  </view>
+  <view wx:if="{{member}}" class="section-title">常用功能</view>
+  <view wx:if="{{member}}" class="card mine-functions">
+    <block wx:for="{{links}}" wx:key="id">
+      <navigator class="mine-function row-between" url="/pages/{{item.id}}/index" hover-class="tap-hover">
+        <view class="function-icon">{{item.mark}}</view><view class="function-name">{{item.name}}</view>
+        <view class="caption">{{item.detail}}</view><view class="arrow"></view>
+      </navigator>
+    </block>
+    <button class="mine-function row-between" bindtap="showStore" hover-class="tap-hover">
+      <view class="function-icon">店</view><view class="function-name">门店与客服</view>
+      <view class="caption">{{member.shortStore}}</view><view class="arrow"></view>
+    </button>
+  </view>
+  <navigator wx:if="{{selection}}" class="card mine-selection row-between" hover-class="tap-hover" url="{{selection.url}}">
+    <image class="mine-cover" src="{{selection.cover}}" mode="aspectFill" />
+    <view class="function-name"><view>{{selection.name}}</view><view class="caption">选配草稿 · 已选 {{selection.chosen}} / {{selection.count}} 步</view></view>
+    <view class="arrow"></view>
+  </navigator>
+  <view wx:if="{{preview}}" class="caption mine-footer">当前为演示资料</view>
+  <button class="button button-secondary" bindtap="switchRole" hover-class="button-hover">切换登录角色</button>
+</view>

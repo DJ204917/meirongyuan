@@ -1,0 +1,13 @@
+<import src="../../templates/directions.wxml" />
+<view class="page stack projects-page">
+  <view class="segments">
+    <button wx:for="{{categories}}" wx:key="id" data-id="{{item.id}}" bindtap="selectCategory"
+      class="segment {{activeId === item.id ? 'segment-active' : ''}}">{{item.name}}</button>
+  </view>
+  <view wx:if="{{loading}}" class="state"><text>正在加载护理项目…</text></view>
+  <view wx:elif="{{error}}" class="state">
+    <text>{{error}}</text>
+    <button class="button button-small" bindtap="loadCategories">重试</button>
+  </view>
+  <template wx:else is="directions" data="{{directions: directions, guideUrl: guideUrl}}" />
+</view>

@@ -1,0 +1,42 @@
+.login-page { padding-top: 20rpx; gap: 20rpx; }
+.login-photo { height: 262rpx; border-radius: var(--photo-radius); }
+.login-brand { position: absolute; left: 28rpx; bottom: 22rpx; color: var(--on-dark); font-size: 40rpx; font-weight: 600; letter-spacing: 5rpx; }
+.login-roles { display: flex; gap: 16rpx; }
+.login-role {
+  display: flex; align-items: center; gap: 12rpx; flex: 1; min-width: 0; min-height: 124rpx;
+  padding: 16rpx; text-align: left; line-height: 1.35; color: var(--ink);
+  border: 2rpx solid var(--line); border-radius: var(--card-radius); background: var(--surface);
+}
+.login-role.role-selected { border-color: var(--brand); background: var(--tint); }
+.role-mark {
+  width: 52rpx; line-height: 52rpx; flex: none; border-radius: 14rpx; text-align: center;
+  background: var(--tint-strong); color: var(--accent-dark); font-size: 24rpx;
+}
+.role-copy { flex: 1; min-width: 0; }
+.role-title { font-size: 30rpx; font-weight: 600; }
+.role-choice { width: 26rpx; height: 26rpx; border: 2rpx solid var(--muted); border-radius: 50%; flex: none; }
+.role-selected .role-choice { border: 7rpx solid var(--brand); }
+.login-fields, .login-actions { display: flex; flex-direction: column; gap: 14rpx; }
+.login-field {
+  display: flex; align-items: center; gap: 16rpx; min-height: 92rpx; padding: 0 22rpx;
+  border: 2rpx solid var(--line); border-radius: var(--card-radius); background: var(--surface);
+}
+.login-label { flex: none; color: var(--ink); font-size: 27rpx; font-weight: 600; }
+.login-input { flex: 1; min-width: 0; color: var(--ink); font-size: 28rpx; min-height: 64rpx; }
+.get-code {
+  flex: none; margin: 0; background: transparent; color: var(--brand); font-size: 25rpx; font-weight: 600;
+  padding: 0 0 0 18rpx; line-height: 64rpx;
+}
+.get-code { border-left: 2rpx solid var(--line); }
+.get-code[disabled] { background: transparent; color: var(--muted); }
+.login-message { color: var(--muted); font-size: 24rpx; line-height: 1.45; padding: 0 8rpx; }
+.login-error { color: var(--accent-dark); }
+.login-caption { text-align: center; }
+.login-agreements {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  margin-top: 36rpx; padding-bottom: env(safe-area-inset-bottom);
+  font-size: 25rpx; line-height: 1.5; color: var(--ink-soft);
+}
+.agreement-label, .agreement-link { display: flex; align-items: center; min-height: 80rpx; }
+.agreement-check { display: flex; align-items: center; transform: scale(.78); }
+.agreement-link { color: var(--accent-dark); font-weight: 600; }

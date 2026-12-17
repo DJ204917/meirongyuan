@@ -1,0 +1,8 @@
+.direction-media { height: 374rpx; }
+.direction-overlay { position: absolute; bottom: 24rpx; left: 28rpx; right: 28rpx; color: var(--on-dark); }
+.direction-title { font-size: 40rpx; font-weight: 600; letter-spacing: 3rpx; }
+.direction-subtitle { margin-top: 5rpx; font-size: 22rpx; }
+.direction-footer { padding: 20rpx 24rpx; }
+.direction-detail { white-space: pre-line; }
+.direction-enter { flex: none; }
+.guide-title { font-weight: 600; }

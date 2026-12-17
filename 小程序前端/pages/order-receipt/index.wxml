@@ -1,0 +1,68 @@
+<view wx:if="{{order}}" class="page stack receipt-page">
+  <view class="receipt-heading">
+    <view class="receipt-mark">{{order.status === 'paid' || order.status === 'completed' ? '✓' : '单'}}</view>
+    <view class="title">{{order.status === 'paid' ? (order.cardPaid ? '储值卡支付成功' : order.storePaid ? '门店已收款 · 待核销' : order.simulated ? '模拟支付成功' : '支付成功') : order.status === 'in-store' ? '到店结算单已生成' : order.statusText}}</view>
+    <view class="receipt-amount">¥{{order.total}}</view>
+    <view class="caption">订单号 {{order.orderNo}}</view>
+    <text wx:if="{{!live}}" class="pill receipt-tag">演示凭证</text>
+    <text wx:if="{{order.simulated && !order.onlinePending}}" class="pill receipt-tag">本地测试 · 未实际扣款</text>
+  </view>
+  <view wx:if="{{error}}" class="note">{{error}}</view>
+  <view wx:if="{{order.onlinePending}}" class="note stack">
+    <text>{{order.simulate ? '本地模拟支付，不会实际扣款' : '付款状态以微信确认结果为准'}}</text>
+    <button wx:if="{{order.canPay}}" class="button button-small" bindtap="payLive" loading="{{paying}}" disabled="{{loading || paying}}">{{order.simulate ? '继续模拟支付' : '继续微信支付'}}</button>
+    <button class="button button-secondary button-small" bindtap="refreshPayment" disabled="{{loading || paying}}">查询支付结果</button>
+  </view>
+  <view wx:if="{{order.credential || order.status === 'completed'}}" class="card receipt-code">
+    <view wx:if="{{order.status === 'completed'}}" class="receipt-code-title">订单已核销</view>
+    <block wx:elif="{{expired}}">
+      <view class="code-expired">
+        <view class="section-title">凭证已过期</view>
+        <view class="caption">刷新后获取新的到店凭证</view>
+      </view>
+      <button class="button button-small" bindtap="refresh" hover-class="button-hover">刷新凭证</button>
+    </block>
+    <block wx:else>
+      <view class="qr" role="img" aria-label="到店凭证二维码">
+        <view wx:for="{{rows}}" wx:key="index" wx:for-item="row" class="qr-row">
+          <view wx:for="{{row.modules}}" wx:key="index" wx:for-item="module" class="qr-pixel {{module.dark ? 'qr-dark' : ''}}"></view>
+        </view>
+      </view>
+      <view class="receipt-code-title">到店出示此码</view>
+      <view class="caption">{{order.status === 'in-store' ? '待门店收款，凭证 8 分钟内有效' : '核销码 8 分钟内有效'}}</view>
+      <button class="button button-secondary button-small" bindtap="copyCode" hover-class="button-hover">复制凭证码</button>
+    </block>
+  </view>
+  <view class="card receipt-summary">
+    <view class="receipt-row row-between"><text class="secondary">服务项目</text><text>{{order.projectName}}</text></view>
+    <view class="receipt-row row-between"><text class="secondary">门店</text><text>{{order.store}}</text></view>
+    <view wx:if="{{order.storeAddress}}" class="receipt-row row-between"><text class="secondary">地址</text><text>{{order.storeAddress}}</text></view>
+    <view class="receipt-row row-between"><text class="secondary">订单状态</text><text>{{order.statusText}}</text></view>
+    <view class="receipt-row row-between"><text class="secondary">{{order.paidText ? '支付时间' : '下单时间'}}</text><text>{{order.paidText || order.createdText}}</text></view>
+    <view wx:if="{{order.duration !== null}}" class="receipt-row row-between"><text class="secondary">预计时长</text><text>约 {{order.duration}} 分钟</text></view>
+  </view>
+  <view class="card receipt-summary">
+    <view class="section-title">护理明细</view>
+    <view wx:for="{{order.items}}" wx:key="stepNo" class="receipt-row row-between receipt-item">
+      <view><view>{{item.stepName}}</view><view class="caption">{{item.name}}</view></view>
+      <text>¥{{item.price}}</text>
+    </view>
+  </view>
+  <view wx:if="{{order.status === 'paid' && (!live || order.canRefund)}}" class="card receipt-summary">
+    <view class="caption">已支付且未核销的订单可自助申请全额退款，按原支付渠道退回。</view>
+    <button class="button button-secondary" bindtap="refund" disabled="{{refunding}}">申请退款</button>
+  </view>
+  <view wx:if="{{order.status === 'refunding'}}" class="note">退款处理中，结果将以应用内消息通知。</view>
+  <button wx:if="{{fresh}}" class="button" bindtap="viewOrders" hover-class="button-hover">查看订单</button>
+  <navigator wx:if="{{fresh}}" class="button button-secondary" open-type="switchTab" url="/pages/mine/index" hover-class="button-hover">返回我的</navigator>
+</view>
+<view wx:elif="{{loading}}" class="page state"><text>正在加载订单…</text></view>
+<view wx:elif="{{error}}" class="page state">
+  <text>{{error}}</text>
+  <button class="button button-small" bindtap="loadLive">重试</button>
+  <navigator class="button button-secondary button-small" open-type="switchTab" url="/pages/mine/index">返回我的</navigator>
+</view>
+<view wx:else class="page state">
+  <view class="section-title">未找到这笔订单</view>
+  <navigator class="button button-small" open-type="switchTab" url="/pages/mine/index">返回我的</navigator>
+</view>

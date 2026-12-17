@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>糖块美学 · 门店管理</title>
+  <link rel="stylesheet" href="/admin/style.css?v=20261217-1">
+  <script defer src="/admin/app.js?v=20261217-1"></script>
+</head>
+<body>
+  <main id="login" class="login" hidden>
+    <form id="login-form" class="login-form">
+      <div class="brand"><span class="mark">糖</span><span>糖块美学</span></div>
+      <h1>门店管理后台</h1>
+      <label>员工账号<input name="username" autocomplete="username" required minlength="3" maxlength="64" placeholder="输入员工账号"></label>
+      <label>密码<input name="password" type="password" autocomplete="current-password" required maxlength="72" placeholder="输入密码"></label>
+      <p id="login-error" class="error" role="alert" hidden></p>
+      <button class="primary" type="submit">登录后台</button>
+    </form>
+  </main>
+  <div id="workspace" class="workspace" hidden>
+    <aside>
+      <div class="brand"><span class="mark">糖</span><span>糖块美学<small>门店管理后台</small></span></div>
+      <nav id="navigation" aria-label="业务菜单"></nav>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <div id="breadcrumb">后台</div>
+        <div class="top-actions">
+          <label for="store">数据范围</label><select id="store" aria-label="选择门店"></select>
+          <span id="user"></span><button id="logout" class="quiet">退出</button>
+        </div>
+      </header>
+      <main class="content">
+        <div class="heading">
+          <div><h1 id="title"></h1><p id="subtitle"></p></div>
+          <button class="primary" id="create" hidden>新增</button>
+        </div>
+        <div id="notice" role="status" hidden></div>
+        <div id="view"></div>
+      </main>
+    </div>
+  </div>
+  <dialog id="dialog">
+    <div class="dialog-title"><h2 id="dialog-title"></h2><button id="close-dialog" class="quiet" type="button" aria-label="关闭">关闭</button></div>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>
+

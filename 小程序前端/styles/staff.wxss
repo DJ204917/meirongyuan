@@ -1,0 +1,36 @@
+/* 门店端 17–22 共用原型的 16px 页边距与白色卡片 */
+.staff-page { padding: 18rpx 32rpx calc(36rpx + env(safe-area-inset-bottom)); gap: 22rpx; font-size: 26rpx; word-break: break-all; }
+.staff-page .card { border-radius: 28rpx; box-shadow: 0 2rpx 4rpx rgba(46,36,24,.04); }
+.staff-page .section-title { font-size: 30rpx; }
+.staff-page .caption { font-size: 21rpx; color: #907c80; line-height: 1.6; }
+.staff-page .pill { border-radius: 7rpx; padding: 3rpx 12rpx; flex: none; color: var(--accent); }
+.staff-page .due { background: #c4868f; color: white; }
+.staff-page .card-tag, .staff-page .success { color: var(--success); background: var(--success-tint); }
+.staff-page .appointment { background: var(--tint-strong); color: var(--accent-dark); }
+.staff-page .button-small { min-height: 56rpx; font-size: 22rpx; padding: 0 24rpx; flex: none; }
+.staff-page .button-secondary { border-color: #e2c8bf; }
+.staff-page .button:not(.button-secondary) { box-shadow: 0 8rpx 18rpx rgba(74,49,56,.16); }
+.staff-page .arrow { border-color: #9f8f91; }
+.staff-page .link { color: var(--accent); font-size: 23rpx; flex: none; }
+.staff-page .heading { margin: 4rpx 4rpx -6rpx; }
+.staff-page .strong { font-weight: 600; }
+.staff-page .inline { display: flex; align-items: center; gap: 14rpx; }
+.staff-page .grow { flex: 1; min-width: 0; }
+.staff-page .gold { color: var(--accent); background: var(--tint-strong); font-size: 22rpx; border-radius: 7rpx; padding: 6rpx 16rpx; flex: none; }
+.staff-page .money { font-variant-numeric: tabular-nums; font-size: 33rpx; font-weight: 700; }
+.staff-grid { display: flex; gap: 18rpx; }
+.staff-grid > view, .staff-grid > navigator, .staff-grid > button { flex: 1; min-width: 0; }
+.staff-grid .stat { background: white; border-radius: 24rpx; padding: 22rpx 18rpx; }
+.staff-panel { padding: 24rpx 28rpx; }
+.staff-panel-heading { margin-bottom: 10rpx; }
+.staff-line { padding: 21rpx 28rpx; font-size: 26rpx; }
+.staff-line + .staff-line { border-top: 2rpx solid #f3e7e3; }
+.staff-panel .staff-line { padding-left: 0; padding-right: 0; }
+.staff-record { width: 100%; color: var(--ink); text-align: left; background: white; line-height: 1.5; border-radius: 0; }
+.staff-search { display: flex; gap: 16rpx; align-items: center; }
+.staff-input { flex: 1; min-width: 0; height: 64rpx; font-size: 25rpx; }
+.staff-page.with-staff-nav { padding-bottom: calc(136rpx + env(safe-area-inset-bottom)); }
+.staff-nav { position: fixed; z-index: 3; right: 0; bottom: 0; left: 0; display: flex; background: white; border-top: 2rpx solid var(--line); padding: 12rpx 0 calc(10rpx + env(safe-area-inset-bottom)); }
+.staff-nav > navigator, .staff-nav > view { flex: 1; text-align: center; color: #9f8f91; font-size: 21rpx; }
+.staff-nav image { width: 44rpx; height: 44rpx; display: block; margin: 0 auto 4rpx; }
+.staff-nav .nav-active { color: var(--brand); font-weight: 600; }

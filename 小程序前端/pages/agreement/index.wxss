@@ -1,0 +1,4 @@
+.agreement-page { padding-top: 32rpx; padding-bottom: calc(36rpx + env(safe-area-inset-bottom)); }
+.agreement-body { padding: 32rpx; color: var(--ink-soft); line-height: 1.85; }
+.agreement-section + .agreement-section { margin-top: 36rpx; }
+.agreement-section .section-title { margin-bottom: 12rpx; color: var(--ink); }

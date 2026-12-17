@@ -1,0 +1,10 @@
+{
+  "description": "糖块美学顾客端",
+  "miniprogramRoot": "./",
+  "compileType": "miniprogram",
+  "appid": "wxce1271d3a7d13b1e",
+  "projectname": "tangkuai-beauty",
+  "setting": {
+    "es6": true
+  }
+}

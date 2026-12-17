@@ -1,0 +1,7 @@
+<template name="staff-nav">
+  <view class="staff-nav">
+    <view class="nav-active"><image src="/assets/tabs/staff-work.svg"/>工作台</view>
+    <navigator url="/pages/staff-member/index"><image src="/assets/tabs/staff-members.svg"/>会员</navigator>
+    <view bindtap="openMine"><image src="/assets/tabs/staff-me.svg"/>我的</view>
+  </view>
+</template>

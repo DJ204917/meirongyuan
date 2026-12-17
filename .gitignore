@@ -1,0 +1,25 @@
+# 环境变量与真实密钥
+.env
+.env.*
+!.env.example
+后端PHP/.env
+后端PHP/.local/
+后端PHP/config/cert/
+
+# 依赖与运行产物
+后端PHP/vendor/
+后端PHP/runtime/
+后端PHP/public/uploads/
+node_modules/
+*.log
+*.pid
+
+# 微信开发者工具私有配置
+project.private.config.json
+小程序前端/project.private.config.json
+
+# 编辑器与系统文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

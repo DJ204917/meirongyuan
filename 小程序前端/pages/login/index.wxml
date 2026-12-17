@@ -1,0 +1,64 @@
+<view class="page stack login-page">
+  <view class="media login-photo">
+    <image class="media-image" src="/assets/photos/banner.jpg" mode="aspectFill" />
+    <view class="scrim"></view>
+    <view class="login-brand">{{brand}}</view>
+  </view>
+  <view class="title">选择登录角色</view>
+  <view class="login-roles">
+    <button wx:for="{{roles}}" wx:key="id" class="card login-role {{item.id === selected ? 'role-selected' : ''}}" data-role="{{item.id}}" bindtap="selectRole" hover-class="tap-hover">
+      <view class="role-mark">{{item.mark}}</view>
+      <view class="role-copy"><view class="role-title">{{item.name}}</view><view class="caption">{{item.detail}}</view></view>
+      <view class="role-choice"></view>
+    </button>
+  </view>
+  <block wx:if="{{selected === 'customer'}}">
+    <view class="login-fields">
+      <view class="login-field">
+        <label class="login-label" for="login-phone">手机号</label>
+        <input id="login-phone" class="login-input" type="number" maxlength="11" value="{{phone}}"
+          placeholder="请输入手机号" confirm-type="next" disabled="{{loading || sending}}" bindinput="setPhone" />
+      </view>
+      <view class="login-field">
+        <label class="login-label" for="login-code">验证码</label>
+        <input id="login-code" class="login-input" type="number" maxlength="6" value="{{code}}"
+          placeholder="6 位数字" confirm-type="done" disabled="{{loading || sending}}" bindinput="setCode" bindconfirm="submitPhone" />
+        <button class="get-code" bindtap="requestCode" loading="{{sending}}" disabled="{{loading || sending || countdown > 0}}"
+          hover-class="tap-hover">{{countdown > 0 ? countdown + ' 秒' : '获取验证码'}}</button>
+      </view>
+      <view wx:if="{{error || notice}}" class="login-message {{error ? 'login-error' : ''}}"
+        aria-role="alert">{{error || notice}}</view>
+    </view>
+    <view class="login-actions">
+      <button class="button" disabled="{{loading || sending}}" bindtap="submitPhone" hover-class="button-hover">注册 / 登录</button>
+      <view class="caption login-caption">新手机号验证成功后自动注册</view>
+      <button class="button button-secondary" disabled="{{loading || sending}}" bindtap="signInWechat" hover-class="button-hover">微信登录</button>
+    </view>
+  </block>
+  <block wx:elif="{{selected === 'staff'}}">
+    <view class="login-fields">
+      <view class="login-field">
+        <label class="login-label" for="staff-username">员工账号</label>
+        <input id="staff-username" class="login-input" maxlength="64" value="{{staffUsername}}" placeholder="请输入员工账号" confirm-type="next" disabled="{{loading}}" bindinput="setStaffUsername" />
+      </view>
+      <view class="login-field">
+        <label class="login-label" for="staff-password">登录密码</label>
+        <input id="staff-password" class="login-input" password="{{true}}" maxlength="72" value="{{staffPassword}}" placeholder="请输入登录密码" confirm-type="done" disabled="{{loading}}" bindinput="setStaffPassword" bindconfirm="signInStaff" />
+      </view>
+      <view wx:if="{{error}}" class="login-message login-error" aria-role="alert">{{error}}</view>
+    </view>
+    <button class="button" loading="{{loading}}" disabled="{{loading}}" bindtap="signInStaff" hover-class="button-hover">登录门店端</button>
+  </block>
+  <view class="login-agreements">
+    <checkbox-group bindchange="changeAgreement">
+      <label class="agreement-label">
+        <checkbox class="agreement-check" value="agree" checked="{{agreed}}" disabled="{{loading || sending}}"
+          color="#4A3138" aria-label="同意用户协议和隐私协议" />
+        <text>我已阅读并同意</text>
+      </label>
+    </checkbox-group>
+    <navigator class="agreement-link" url="/pages/agreement/index?type=user" hover-class="tap-hover">《用户协议》</navigator>
+    <text>和</text>
+    <navigator class="agreement-link" url="/pages/agreement/index?type=privacy" hover-class="tap-hover">《隐私协议》</navigator>
+  </view>
+</view>

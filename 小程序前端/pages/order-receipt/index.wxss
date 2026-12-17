@@ -1,0 +1,18 @@
+.receipt-page { padding-top: 24rpx; }
+.receipt-heading, .receipt-code { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.receipt-heading { gap: 10rpx; }
+.receipt-mark { width: 86rpx; line-height: 86rpx; border-radius: 50%; background: var(--success-tint); color: var(--success); font-size: 44rpx; }
+.receipt-amount { font-size: 54rpx; font-weight: 700; color: var(--accent-dark); line-height: 1.25; }
+.receipt-tag { margin-top: 2rpx; }
+.receipt-code { gap: 12rpx; padding: 24rpx; }
+.receipt-code-title { font-weight: 600; }
+.receipt-code .button { margin-top: 8rpx; }
+.qr { width: 320rpx; height: 320rpx; display: flex; flex-direction: column; padding: 34rpx; background: var(--surface); }
+.qr-row { flex: 1; display: flex; }
+.qr-pixel { flex: 1; }
+.qr-dark { background: var(--qr-dark); }
+.code-expired { padding: 52rpx 0; }
+.receipt-summary { padding: 16rpx 24rpx; }
+.receipt-row { gap: 16rpx; min-height: 64rpx; font-size: 26rpx; }
+.receipt-row + .receipt-row, .receipt-item { border-top: 2rpx solid var(--line); }
+.receipt-item { padding: 10rpx 0; }

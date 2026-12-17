@@ -1,0 +1,9 @@
+<template name="consumption">
+  <view class="card ledger-list">
+    <view wx:for="{{items}}" wx:key="id" class="ledger-row row-between">
+      <view><view class="ledger-name">{{item.name}}</view><view class="caption">{{item.time}} · {{item.staff}} · {{item.store}}</view></view>
+      <view class="pill ledger-change">{{item.change}}</view>
+    </view>
+    <view wx:if="{{!items.length}}" class="state"><view class="caption">还没有护理消耗记录</view></view>
+  </view>
+</template>

@@ -1,0 +1,19 @@
+<import src="../../templates/directions.wxml" />
+<view wx:if="{{loading}}" class="page state"><text>正在加载护理分类…</text></view>
+<view wx:elif="{{error}}" class="page state">
+  <text>{{error}}</text>
+  <button class="button button-small" bindtap="loadCategory">重试</button>
+</view>
+<view wx:elif="{{category}}" class="page stack category-page">
+  <view class="breadcrumb caption">
+    <navigator url="/pages/home/index" open-type="switchTab" hover-class="tap-hover">首页</navigator>
+    <text>/</text>
+    <text class="breadcrumb-current">{{category.name}}</text>
+  </view>
+  <view class="note">选择护理方向，不同方向的工序与用料不同</view>
+  <template is="directions" data="{{directions: directions, guideUrl: guideUrl}}" />
+</view>
+<view wx:else class="page state">
+  <view class="section-title">未找到这个护理分类</view>
+  <navigator class="button button-small" open-type="switchTab" url="/pages/home/index">返回首页</navigator>
+</view>

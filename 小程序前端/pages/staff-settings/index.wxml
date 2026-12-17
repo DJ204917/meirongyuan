@@ -1,0 +1,76 @@
+<view class="page stack staff-page">
+  <view wx:if="{{error}}" class="note">{{error}}<button class="button button-small" bindtap="retry">重试</button></view>
+  <view wx:if="{{loading}}" class="caption">正在读取配置…</view>
+  <block wx:if="{{ready && mode === 'main'}}">
+    <view class="card staff-panel inline">
+      <view class="mark">配</view><view class="grow"><view class="strong">门店自己就能改</view>
+      <view class="caption">价格、产品、工序、话术，按门店维护</view></view>
+    </view>
+    <view class="row-between heading"><text class="section-title">系统配置</text><text class="caption">{{store.name}}</text></view>
+    <view class="card">
+      <block wx:for="{{sections}}" wx:key="id">
+        <view wx:if="{{item.id === 'duration'}}" class="staff-line row-between">
+          <view>{{item.title}}<view class="caption">{{item.detail}}</view></view>
+          <switch checked="{{showDuration}}" disabled="{{busy}}" color="#4A3138" bindchange="toggleDuration"/>
+        </view>
+        <view wx:else class="staff-line row-between" data-id="{{item.id}}" bindtap="openSection" hover-class="tap-hover">
+          <view>{{item.title}}<view class="caption">{{item.detail}}</view></view><view class="arrow"></view>
+        </view>
+      </block>
+    </view>
+    <view wx:if="{{choosingStep}}" id="previewSteps" class="card">
+      <view class="staff-line row-between"><text class="strong">{{choosingStep.name}} · 选择工序</text><text class="link" bindtap="closeSteps">收起</text></view>
+      <view wx:for="{{choosingStep.steps}}" wx:key="id" class="staff-line row-between" data-no="{{item.no}}" bindtap="chooseStep">
+        <text>{{item.no}}. {{item.name}}</text><view class="arrow"></view>
+      </view>
+    </view>
+    <view class="note inline"><text class="pill">举例</text><text class="caption">{{live ? '打开时长显示，顾客能看到每步耗时。关闭后只显示价格。设置仅对当前门店生效。' : '演示配置保存在当前设备。登录门店账号后可维护完整配置。'}}</text></view>
+    <block wx:if="{{additional.length}}">
+      <view class="heading section-title">运营设置</view>
+      <view class="card">
+        <view wx:for="{{additional}}" wx:key="id" class="staff-line row-between" data-id="{{item.id}}" bindtap="openSection">
+          <view>{{item.title}}<view class="caption">{{item.detail}}</view></view><view class="arrow"></view>
+        </view>
+      </view>
+    </block>
+  </block>
+  <view wx:if="{{mode === 'group'}}" class="card">
+    <view wx:for="{{links}}" wx:key="id" class="staff-line row-between" data-id="{{item.id}}" bindtap="openLink">{{item.title}}<view class="arrow"></view></view>
+  </view>
+  <block wx:if="{{ready && mode === 'list'}}">
+    <view class="row-between"><text class="strong">{{store.name}}</text>
+      <button wx:if="{{canCreate}}" class="button button-small" data-id="new" bindtap="editRecord">＋ 新增</button>
+    </view>
+    <view wx:if="{{searchable}}" class="card staff-search staff-panel">
+      <input class="staff-input" value="{{query}}" placeholder="输入名称或关键词" bindinput="filterInput" bindconfirm="retry" confirm-type="search"/>
+      <button class="button button-small button-secondary" bindtap="retry">查询</button>
+    </view>
+    <view class="card">
+      <view wx:for="{{rows}}" wx:key="id" class="staff-line row-between" data-id="{{item.id}}" bindtap="editRecord">
+        <view class="grow">{{item.name}}<view class="caption">{{item.detail}}</view></view>
+        <text wx:if="{{!item.enabled}}" class="pill">未启用</text><view class="arrow"></view>
+      </view>
+      <view wx:if="{{!rows.length}}" class="staff-line caption">暂无匹配记录</view>
+      <view wx:if="{{more}}" class="staff-line link" bindtap="nextPage">加载更多</view>
+    </view>
+    <view wx:if="{{tip}}" class="caption">{{tip}}</view>
+  </block>
+  <block wx:if="{{ready && mode === 'form'}}">
+    <view class="strong">{{store.name}} <text wx:if="{{recordName}}"> · {{recordName}}</text></view>
+    <view wx:if="{{tip}}" class="note">{{tip}}</view>
+    <view class="card">
+      <view wx:for="{{controls}}" wx:key="name" class="staff-line field">
+        <view class="field-label">{{item.label}}</view>
+        <picker wx:if="{{item.picker}}" range="{{item.choices}}" range-key="name" value="{{item.index < 0 ? 0 : item.index}}" data-index="{{index}}" bindchange="fieldChange">
+          <view class="row-between"><text>{{item.index >= 0 ? item.choices[item.index].name : '请选择'}}</text><view class="arrow"></view></view>
+        </picker>
+        <checkbox-group wx:elif="{{item.multi}}" class="checks" data-index="{{index}}" bindchange="fieldChange">
+          <label wx:for="{{item.choices}}" wx:for-item="choice" wx:key="id"><checkbox value="{{choice.id}}" checked="{{choice.checked}}" color="#4a3138"/>{{choice.name}}</label>
+        </checkbox-group>
+        <textarea wx:elif="{{item.kind === 'long'}}" value="{{item.value}}" maxlength="{{item.limit}}" auto-height placeholder="{{item.hint}}" data-index="{{index}}" bindinput="fieldChange"/>
+        <input wx:else type="{{item.type}}" password="{{item.kind === 'password'}}" value="{{item.value}}" maxlength="{{item.limit}}" placeholder="{{item.hint}}" data-index="{{index}}" bindinput="fieldChange"/>
+      </view>
+    </view>
+    <button class="button" disabled="{{busy}}" loading="{{busy}}" bindtap="submit">保存配置</button>
+  </block>
+</view>

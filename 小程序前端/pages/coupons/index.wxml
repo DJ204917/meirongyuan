@@ -1,0 +1,24 @@
+<view class="page stack coupons-page">
+  <view wx:if="{{birthdayBanner}}" class="note due-banner">
+    <view>生日券已发放：{{birthdayBanner.amountText}} 元无门槛生日优惠券，有效期至 {{birthdayBanner.expireText}}（生日当天 24 点）。</view>
+    <text class="pill">系统自动发放</text>
+  </view>
+  <view class="coupon-tabs">
+    <button wx:for="{{tabs}}" wx:key="id" data-id="{{item.id}}" bindtap="switchTab" hover-class="tap-hover"
+      class="coupon-tab {{tab === item.id ? 'coupon-tab-active' : ''}}">{{item.name}}</button>
+  </view>
+  <view wx:if="{{loading}}" class="note">正在加载优惠券…</view>
+  <view wx:elif="{{error}}" class="note stack"><text>{{error}}</text><button class="button button-small" bindtap="load">重试</button></view>
+  <block wx:else>
+    <view wx:for="{{shown}}" wx:key="id" class="card coupon-card {{item.status !== 1 ? 'coupon-muted' : ''}}">
+      <view class="coupon-amount">¥<text>{{item.amount}}</text></view>
+      <view class="coupon-main">
+        <view class="coupon-name">{{item.name}}</view>
+        <view class="caption">无门槛 · 抵扣不找零 · 与积分抵扣互斥</view>
+        <view class="caption">领取 {{item.claimedText}} · 有效期至 {{item.expireText}}</view>
+      </view>
+      <view class="pill">{{item.statusText}}</view>
+    </view>
+    <view wx:if="{{!shown.length}}" class="state"><text>{{empty}}</text></view>
+  </block>
+</view>

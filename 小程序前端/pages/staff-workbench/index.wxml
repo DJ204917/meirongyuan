@@ -1,0 +1,43 @@
+<import src="../../templates/staff-nav.wxml" />
+<view class="page stack staff-page with-staff-nav">
+  <block wx:if="{{!dashboard}}">
+    <view class="note">{{loading ? '正在加载门店工作台…' : error}}</view>
+    <button wx:if="{{error}}" class="button" bindtap="refresh">重新加载</button>
+    <button class="button button-secondary" bindtap="switchRole">切换登录角色</button>
+  </block>
+  <block wx:else>
+    <view class="row-between">
+      <view><view class="store-title">{{brand}} · {{dashboard.store.name}}</view>
+        <view class="caption">{{dashboard.store.operator}} · {{dashboard.role || '店长'}}　|　今日 {{dateLabel}}</view>
+      </view>
+      <picker wx:if="{{stores.length > 1}}" range="{{stores}}" range-key="name" value="{{storeIndex}}" bindchange="switchStore"><view class="gold">切换门店</view></picker>
+    </view>
+    <navigator wx:if="{{canReport}}" class="staff-grid metrics" url="/pages/staff-dashboard/index">
+      <view><view style="font-size: {{amountSize}}rpx">¥{{dashboard.amount}}</view>今日营业额</view>
+      <view><view>{{dashboard.visits}}</view>到店人次</view>
+      <view wx:if="{{dashboard.store.newMembers != null}}"><view>{{dashboard.store.newMembers}}</view>新增会员</view>
+      <view wx:else><view>{{orderCount}}</view>今日订单</view>
+    </navigator>
+    <view wx:else class="staff-grid metrics">
+      <view><view>{{orderCount}}</view>今日订单</view><view><view>{{waiting}}</view>待到店</view>
+      <navigator url="/pages/staff-followup/index"><view>{{pending}}</view>待跟进</navigator>
+    </view>
+    <view class="staff-grid shortcuts">
+      <navigator wx:if="{{canVerify}}" url="/pages/staff-verify/index">扫码核销<view class="caption">到店扣次</view></navigator>
+      <navigator url="/pages/staff-member/index?mode=order">快速开单<view class="caption">代客下单</view></navigator>
+      <navigator url="/pages/staff-member/index">会员查询<view class="caption">手机号</view></navigator>
+      <navigator url="/pages/staff-followup/index?mode=appointments">预约安排<view class="caption">待到店 {{waiting}} 笔</view></navigator>
+    </view>
+    <navigator class="heading row-between" url="/pages/staff-followup/index"><text class="section-title">待跟进</text><text class="link">{{pending}} 条待处理 ›</text></navigator>
+    <view class="heading row-between"><text class="section-title">今日订单</text><text class="caption" bindtap="showOrders">{{showAll ? '收起' : '查看全部'}} · {{orderCount}} 笔</text></view>
+    <view class="card">
+      <view wx:for="{{orders}}" wx:key="orderNo" class="staff-line row-between">
+        <view class="grow"><view class="strong">{{item.customerId || item.memberName}} · {{item.projectName}}</view><view class="caption">{{item.time}} · {{item.statusText}} ¥{{item.total}}</view></view>
+        <text class="pill {{item.paid ? 'success' : ''}}">{{item.paid ? '已付' : item.statusText}}</text>
+      </view>
+      <view wx:if="{{!orders.length}}" class="caption staff-line">本店今天还没有订单</view>
+      <view wx:if="{{hasMore}}" class="staff-line link" bindtap="moreOrders">加载更多</view>
+    </view>
+    <template is="staff-nav" />
+  </block>
+</view>

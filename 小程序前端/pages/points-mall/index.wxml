@@ -1,0 +1,41 @@
+<view class="page stack">
+  <view wx:if="{{error}}" class="note">{{error}} <button class="button button-small" bindtap="retry">重试</button></view>
+  <view wx:if="{{loading}}" class="caption">正在加载积分…</view>
+  <view class="card points-banner">
+    <view>我 的 积 分</view><view class="points-number">{{balance}}</view>
+    <view class="row-between"><text wx:if="{{!live || enabled}}">可兑换 {{available}} 件商品</text><button class="button button-small button-secondary" bindtap="toggleLedger">{{showLedger ? '收起明细' : '积分明细'}}</button></view>
+  </view>
+  <view wx:if="{{showLedger}}" class="card ledger">
+    <view class="section-title">积分明细</view>
+    <view wx:if="{{!entries.length}}" class="caption">暂无积分明细</view>
+    <view wx:for="{{entries}}" wx:key="id" class="points-entry">
+      <view class="row-between"><view>{{item.name}}</view><text class="price">{{item.change}}</text></view>
+      <view class="caption">{{item.time}}</view>
+      <button wx:if="{{item.code}}" class="button button-secondary button-small" data-code="{{item.code}}" bindtap="copyExchange">复制领取码</button>
+    </view>
+  </view>
+  <picker wx:if="{{live && stores.length}}" mode="selector" range="{{stores}}" range-key="name" bindchange="chooseStore" disabled="{{loading || submitting}}">
+    <view class="card row-between points-entry"><text>兑换门店</text><text>{{storeName || '请选择门店'}} ›</text></view>
+  </picker>
+  <view wx:if="{{live && !enabled && !loading}}" class="note">{{storeId ? '此门店的积分商城暂未开放' : '选择门店后查看可兑换商品'}}</view>
+  <view wx:if="{{!live || enabled}}" class="section-title">积分好物</view>
+  <view class="reward-grid">
+    <view wx:for="{{goods}}" wx:key="id" class="card reward">
+      <image wx:if="{{item.image}}" class="reward-image" src="{{item.image}}" mode="aspectFill" lazy-load />
+      <view class="reward-copy">
+        <view class="reward-name">{{item.name}}</view>
+        <view><text class="price">{{item.costText}}</text><text class="caption"> 分</text></view>
+        <button class="button button-small" data-id="{{item.id}}" bindtap="redeem" disabled="{{!item.available || submitting}}">{{item.stock === 0 ? '已兑完' : item.available ? '兑换' : '积分不足'}}</button>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{live && exchanges.length}}" class="card ledger">
+    <view class="section-title">兑换记录</view>
+    <view wx:for="{{exchanges}}" wx:key="id" class="points-entry">
+      <view class="row-between"><view>{{item.goods_name}}</view><text>{{item.status == 0 ? '待领取' : item.status == 1 ? '已领取' : '已取消'}}</text></view>
+      <view class="caption">{{item.store_name}} · {{item.created_at}}</view>
+      <button wx:if="{{item.status == 0}}" class="button button-secondary button-small" data-code="{{item.redeem_code}}" bindtap="copyExchange">复制领取码</button>
+    </view>
+  </view>
+  <view wx:if="{{!live}}" class="note">消费满 1 元累计 1 分，服务完成后到账。兑换会扣减积分并生成到店领取码。当前为演示积分。</view>
+</view>

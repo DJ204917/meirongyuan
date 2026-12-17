@@ -1,0 +1,13 @@
+<view class="page stack">
+  <view wx:if="{{loading}}" class="note">正在加载消息…</view>
+  <view wx:if="{{error}}" class="note stack"><text>{{error}}</text><button class="button button-small" bindtap="refresh">重试</button></view>
+  <view wx:for="{{items}}" wx:key="id" class="card staff-panel" bindtap="open" data-id="{{item.id}}" hover-class="tap-hover">
+    <view class="row-between">
+      <view class="strong">{{item.title}}　<text wx:if="{{!item.read}}" class="pill card-tag">未读</text></view>
+      <text class="caption">{{item.timeText}}</text>
+    </view>
+    <view class="caption detail">{{item.body}}</view>
+    <view wx:if="{{!item.read}}" class="caption link">点击标记已读</view>
+  </view>
+  <view wx:if="{{!items.length && !loading && !error}}" class="card staff-panel caption">暂无消息</view>
+</view>

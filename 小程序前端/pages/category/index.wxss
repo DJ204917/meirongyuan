@@ -1,0 +1,5 @@
+@import "../../styles/directions.wxss";
+
+.category-page { padding-top: 20rpx; }
+.breadcrumb { display: flex; align-items: center; gap: 12rpx; }
+.breadcrumb-current { color: var(--ink); }

@@ -1,0 +1,74 @@
+<view class="page stack benefit-page">
+  <view wx:if="{{loading}}" class="caption">正在加载会员权益…</view>
+  <view wx:if="{{error}}" class="note">{{error}} <button class="button button-small" bindtap="refresh">重试</button></view>
+
+  <view wx:if="{{benefitText}}" class="card benefit-body">
+    <view class="section-title">会员规则</view>
+    <text class="benefit-text" user-select="{{true}}">{{benefitText}}</text>
+  </view>
+
+  <view wx:if="{{bought}}" class="note benefit-bought">已购买 {{bought.top_name}}次卡 · {{bought.times}} 次（卡号 {{bought.card_no}}），剩余 {{bought.remain_times}} 次，已存入卡包。</view>
+
+  <view wx:for="{{groups}}" wx:key="top" wx:for-item="group" class="offer-group">
+    <view class="row-between">
+      <text class="section-title">{{group.name}}次卡</text>
+      <text class="caption">按次核销 · 全门店通用</text>
+    </view>
+    <view class="offer-grid">
+      <view wx:for="{{group.items}}" wx:key="times" class="offer-card">
+        <view class="offer-times">{{item.times}}<text>次</text></view>
+        <view class="price offer-price">¥{{item.price}}</view>
+        <view class="caption offer-valid">{{item.expire_days ? '有效期 ' + item.expire_days + ' 天' : '长期有效'}}</view>
+        <button class="button button-small offer-buy" hover-class="button-hover" data-top="{{item.top}}" data-times="{{item.times}}" bindtap="openSheet">购买</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!groups.length && !loading && !error}}" class="card state">暂无可购买的次卡套餐</view>
+
+  <navigator class="button button-secondary" url="/pages/cards/index" hover-class="button-hover">查看我的卡包</navigator>
+  <view class="caption benefit-foot">次卡限对应护理类别使用，余额低于门店阈值时系统会提醒续卡。</view>
+</view>
+
+<view wx:if="{{sheet}}" class="benefit-mask" catchtap="closeSheet">
+  <view class="card benefit-sheet" catchtap="stopTap">
+    <view class="row-between"><text class="section-title">购买次卡</text><text class="caption" bindtap="closeSheet">关闭</text></view>
+    <view class="sheet-offer">
+      <view class="sheet-name">{{sheet.name}}</view>
+      <view class="price sheet-price">¥{{sheet.price}}</view>
+      <view class="caption">{{sheet.expire_days ? '有效期 ' + sheet.expire_days + ' 天' : '长期有效'}} · 全门店通用 · 限{{sheet.top_name}}项目</view>
+    </view>
+    <view class="caption">次卡按次核销，每次到店护理扣 1 次。{{simulation ? '当前为模拟购买，不产生真实扣款。' : '确认后将按门店价格购买。'}}</view>
+    <button class="button" hover-class="button-hover" loading="{{buying}}" disabled="{{buying}}" bindtap="confirmBuy">{{simulation ? '确认模拟购买' : '确认购买'}}</button>
+  </view>
+</view>
+
+<view wx:if="{{paySheet}}" class="sheet-mask" catchtap="closePay">
+  <view class="coupon-sheet" catchtap="stopTap">
+    <view class="sheet-handle"></view>
+    <view class="section-title">线上支付方式</view>
+    <view class="caption sheet-caption">下单时立即支付</view>
+    <view wx:for="{{payOptions}}" wx:key="id" data-id="{{item.id}}" bindtap="choosePay" hover-class="tap-hover"
+      class="sub-option {{paySub === item.id ? 'sub-selected' : ''}}">
+      <view class="sub-main"><view class="sub-name">{{item.name}}</view><view class="caption">{{item.description}}</view></view>
+      <view class="option-radio"></view>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{comboSheet}}" class="sheet-mask">
+  <view class="coupon-sheet" catchtap="stopTap">
+    <view class="sheet-handle"></view>
+    <view class="section-title">储值卡余额不足</view>
+    <view class="caption sheet-caption">本单将用储值卡加微信组合支付</view>
+    <view class="combo-lines">
+      <view class="row-between combo-line"><text>储值卡扣款</text><text class="combo-amount">¥{{comboSheet.cardAmount}}</text></view>
+      <view class="row-between combo-line"><text>微信补差</text><text class="combo-amount">¥{{comboSheet.wechatAmount}}</text></view>
+    </view>
+    <view class="caption">卡内赠送余额优先使用，确认后立即下单。</view>
+    <view class="combo-buttons">
+      <button class="button button-secondary combo-cancel" hover-class="button-hover" bindtap="cancelCombo">重新选择</button>
+      <button class="button combo-confirm" loading="{{buying}}" disabled="{{buying}}" hover-class="button-hover" bindtap="confirmCombo">确认并下单</button>
+    </view>
+  </view>
+</view>

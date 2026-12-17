@@ -1,0 +1,82 @@
+<view wx:if="{{completedOrder}}" class="page state">
+  <view class="section-title">本次选配已生成订单</view>
+  <text wx:if="{{staffMode}}" selectable>{{completedOrder}}</text>
+  <navigator wx:if="{{staffMode}}" class="button button-small" open-type="reLaunch" url="/pages/staff-workbench/index">返回工作台</navigator>
+  <navigator wx:else class="button button-small" url="/pages/order-receipt/index?no={{completedOrder}}">查看订单凭证</navigator>
+</view>
+<view wx:elif="{{error}}" class="page state">
+  <text>{{error}}</text>
+  <button wx:if="{{restart}}" class="button button-small" bindtap="restartSelections">从第 1 步重新选配</button>
+  <button wx:else class="button button-small" bindtap="retry">重试</button>
+  <navigator wx:if="{{staffMode}}" class="button button-secondary button-small" open-type="navigateBack">返回会员档案</navigator>
+  <navigator wx:else class="button button-secondary button-small" open-type="switchTab" url="/pages/projects/index">返回项目列表</navigator>
+</view>
+<view wx:elif="{{loading && !step}}" class="page state"><text>正在加载选配工序…</text></view>
+<view wx:elif="{{step}}" class="with-action">
+  <view class="page stack config-page">
+    <view wx:if="{{memberName}}" class="note">为 {{memberName}} 开单</view>
+    <view class="config-progress">
+      <view class="row-between">
+        <text>第 {{step.no}} 步 / 共 {{stepCount}} 步</text>
+        <text>{{step.shortName}}</text>
+      </view>
+      <view class="progress-rail"><view class="progress-fill" style="width: {{progress}}%;"></view></view>
+    </view>
+    <view>
+      <view class="row-between">
+        <view class="title">{{step.name}}</view>
+        <view class="caption">{{products.length}} 款可选</view>
+      </view>
+      <view class="secondary config-helper">点选产品查看合计，确认后继续</view>
+    </view>
+    <view class="product-list">
+      <button wx:for="{{products}}" wx:key="id"
+        class="card product-card {{item.id === candidateId ? 'selected-product' : ''}}"
+        hover-class="tap-hover" disabled="{{loading}}" data-id="{{item.id}}" data-step="{{step.no}}" bindtap="selectProduct">
+        <image wx:if="{{item.image}}" class="product-image" src="{{item.image}}" mode="aspectFill" lazy-load />
+        <view wx:else class="product-image product-placeholder">{{step.shortName}}</view>
+        <view class="product-info">
+          <view class="product-name">{{item.name}} <text wx:if="{{item.recommended}}" class="pill">AI 推荐</text></view>
+          <view wx:if="{{item.description}}" class="caption">{{item.description}}</view>
+          <view class="product-meta">
+            <text class="price">¥{{item.price}}</text>
+            <text wx:if="{{step.showDuration}}" class="caption">约 {{item.duration}} 分钟</text>
+          </view>
+        </view>
+        <view class="radio {{item.id === candidateId ? 'radio-checked' : ''}}"></view>
+      </button>
+    </view>
+    <view wx:if="{{items.length}}" class="card selections">
+      <view class="row-between selections-header">
+        <text class="section-title">已选清单</text>
+        <text class="caption">点击可改选</text>
+      </view>
+      <button wx:for="{{items}}" wx:key="stepNo" class="selection-row row-between"
+        data-step="{{item.stepNo}}" bindtap="editStep" hover-class="tap-hover">
+        <text class="selection-text">{{item.stepNo}}　{{item.stepName}} · {{item.name}}</text>
+        <text class="selection-price">¥{{item.price}}</text>
+      </button>
+    </view>
+    <view wx:if="{{step.description}}" class="note step-note">
+      <view class="step-note-title">这一步做什么</view>
+      <view class="secondary">{{step.description}}</view>
+    </view>
+  </view>
+  <view class="action-area config-actions">
+    <view class="row-between">
+      <view class="caption">合计（至本步骤）</view>
+      <view class="price">¥{{total}}</view>
+    </view>
+    <view class="config-buttons">
+      <button wx:if="{{step.no !== 1}}" class="button button-secondary previous-button"
+        hover-class="button-hover" disabled="{{loading}}" bindtap="previousStep">上一步</button>
+      <button class="button next-button" data-step="{{step.no}}" disabled="{{loading || !candidateId}}" loading="{{loading}}"
+        hover-class="button-hover" bindtap="nextStep">{{nextLabel}}</button>
+    </view>
+  </view>
+</view>
+<view wx:else class="page state">
+  <view class="section-title">请选择一个护理项目</view>
+  <navigator wx:if="{{staffMode}}" class="button button-small" open-type="reLaunch" url="/pages/staff-workbench/index">返回工作台</navigator>
+  <navigator wx:else class="button button-small" open-type="switchTab" url="/pages/projects/index">查看护理项目</navigator>
+</view>

@@ -1,0 +1,141 @@
+<view class="page stack">
+  <view wx:if="{{reminder}}" class="note due-banner">
+    <view>面诊预约已到期（{{reminder.due_date}} · {{reminder.store_name}}），建议尽快复查。</view>
+    <navigator class="button button-small" url="/pages/scan-history/index" hover-class="button-hover">查看面诊记录</navigator>
+  </view>
+  <view wx:if="{{message}}" class="note due-banner">
+    <view>{{message.title}}：{{message.body}}</view>
+    <button class="button button-small" bindtap="openMessage" hover-class="button-hover">查看消息</button>
+  </view>
+  <picker wx:if="{{stores.length}}" range="{{stores}}" range-key="name" value="{{storeIndex < 0 ? 0 : storeIndex}}" bindchange="chooseStore" disabled="{{loading}}">
+    <view class="row-between"><text>{{store.name || "选择服务门店"}}</text><text wx:if="{{!store || stores.length > 1}}" class="caption">切换门店 ›</text></view>
+    <view wx:if="{{store && (storeAddress || storePhone || storeHours)}}" class="store-meta">
+      <view wx:if="{{storeAddress}}" class="caption store-line">{{storeAddress}}</view>
+      <view wx:if="{{storePhone}}" class="caption store-line"><text class="store-label">联系电话</text><text class="store-value">{{storePhone}}</text></view>
+      <view wx:if="{{storeHours}}" class="caption store-line"><text class="store-label">营业时间</text><text class="store-value">{{storeHours}}</text></view>
+    </view>
+  </picker>
+  <view class="home-banner media" bindtap="openPromo">
+    <video wx:if="{{home.video && !videoFailed}}" id="promoVideo" class="media-video" src="{{home.video}}"
+      autoplay loop muted controls="{{fullscreen}}" show-center-play-btn="{{false}}" object-fit="cover"
+      enable-progress-gesture="{{false}}" binderror="onVideoError" bindfullscreenchange="onFullscreen"></video>
+    <image wx:else class="media-image" src="{{home.banner}}" mode="aspectFill" />
+    <view wx:if="{{!fullscreen}}" class="scrim"></view>
+    <view wx:if="{{!fullscreen}}" class="banner-copy">
+      <view class="banner-title">{{home.headline}}</view>
+      <view class="banner-subtitle">{{home.subtitle}}</view>
+    </view>
+  </view>
+  <view class="quick-row">
+    <view class="quick-cell" hover-class="tap-hover" bindtap="openQuick" data-url="/pages/visit-appointment/index">
+      <image class="quick-icon" src="/assets/tabs/quick-visit.svg" /><text class="quick-label">预约到店</text>
+    </view>
+    <view class="quick-cell" hover-class="tap-hover" bindtap="openQuick" data-url="/pages/member-benefit/index">
+      <image class="quick-icon" src="/assets/tabs/quick-benefit.svg" /><text class="quick-label">会员权益</text>
+    </view>
+    <view class="quick-cell" hover-class="tap-hover" bindtap="openQuick" data-url="/pages/scan-guide/index">
+      <image class="quick-icon" src="/assets/tabs/quick-face.svg" /><text class="quick-label">面部检测</text>
+    </view>
+    <view wx:if="{{quickMall}}" class="quick-cell" hover-class="tap-hover" bindtap="openQuick" data-url="/pages/points-mall/index">
+      <image class="quick-icon" src="/assets/tabs/quick-points.svg" /><text class="quick-label">积分商城</text>
+    </view>
+  </view>
+  <view wx:if="{{home.tags.length}}" class="tags">
+    <text wx:for="{{home.tags}}" wx:key="*this" class="pill">{{item}}</text>
+  </view>
+  <view wx:if="{{loading && !categories.length}}" class="note">正在加载护理分类…</view>
+  <view wx:if="{{error}}" class="note stack"><text>{{error}}</text><button class="button button-small" bindtap="loadHome">重试</button></view>
+  <view wx:if="{{!loading && !error && !categories.length}}" class="note stack">暂无上架的护理分类<button class="button button-small" bindtap="loadHome">重新加载</button></view>
+  <view wx:if="{{categories.length}}" class="card home-category home-carousel">
+    <swiper class="category-swiper" current="{{categoryCurrent}}" circular="{{categories.length > 1}}"
+      autoplay="{{categories.length > 1 && carouselRunning}}" interval="3000" duration="400"
+      bindchange="onCategoryChange" bindtouchstart="onCategoryTouchStart" bindtouchend="onCategoryTouchEnd" bindtouchcancel="onCategoryTouchEnd">
+      <swiper-item wx:for="{{categories}}" wx:key="id">
+        <view class="category-slide" hover-class="tap-hover" data-url="/pages/category/index?top={{item.top}}" bindtap="openCategory">
+          <view class="category-image media">
+            <video wx:if="{{categoryCurrent === index && item.video && !categoryVideoFailed[item.id]}}" class="media-video" src="{{item.video}}"
+              autoplay loop muted controls="{{false}}" show-center-play-btn="{{false}}" object-fit="cover"
+              enable-progress-gesture="{{false}}" data-id="{{item.id}}" binderror="onCategoryVideoError"></video>
+            <image wx:else class="media-image" src="{{item.cover}}" mode="aspectFill" />
+            <view wx:if="{{categoryCurrent === index && item.video && !categoryVideoFailed[item.id]}}" class="category-video-touch"></view>
+          </view>
+          <view class="category-copy row-between">
+            <view>
+              <view class="section-title">{{item.name}}</view>
+              <view class="secondary">{{item.detail}}</view>
+            </view>
+            <view class="arrow"></view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+    <view wx:if="{{categories.length > 1}}" class="carousel-dots">
+      <view wx:for="{{categories}}" wx:key="id" class="carousel-dot {{categoryCurrent === index ? 'active' : ''}}"></view>
+    </view>
+  </view>
+  <view wx:if="{{features.length}}" class="home-section">
+    <view class="row-between section-head">
+      <view class="section-title">推荐项目</view>
+      <text class="caption">热门单品 · 点击了解</text>
+    </view>
+    <view class="feature-grid">
+      <view wx:for="{{features}}" wx:key="productId" class="card feature-card" hover-class="tap-hover"
+        data-index="{{index}}" bindtap="openFeature">
+        <view class="feature-image media"><image class="media-image" src="{{item.image}}" mode="aspectFill" lazy-load /></view>
+        <view class="feature-copy">
+          <view class="feature-name">{{item.name}}</view>
+          <view class="row-between">
+            <text class="price feature-price">¥{{item.price}}</text>
+            <text wx:if="{{item.duration}}" class="caption">{{item.duration}} 分钟</text>
+          </view>
+          <view wx:if="{{item.efficacy.length}}" class="feature-pills">
+            <text wx:for="{{item.efficacy}}" wx:for-item="tag" wx:key="*this" class="pill">{{tag}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{team.length}}" class="home-section">
+    <view class="row-between section-head">
+      <view class="section-title">门店团队</view>
+      <text class="caption">到店可找她们</text>
+    </view>
+    <view class="team-row">
+      <view wx:for="{{team}}" wx:key="userId" class="card team-card">
+        <view class="team-avatar media"><image class="media-image" src="{{item.image}}" mode="aspectFill" lazy-load /></view>
+        <view class="team-name">{{item.name}}</view>
+        <text class="pill">{{item.roleName}}</text>
+        <view class="caption team-intro">{{item.intro}}</view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{featureSheet}}" class="sheet-mask" bindtap="closeFeatureSheet">
+    <view class="coupon-sheet" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="feature-sheet-media media"><image class="media-image" src="{{featureSheet.image}}" mode="aspectFill" /></view>
+      <view class="row-between feature-sheet-head">
+        <view class="section-title">{{featureSheet.name}}</view>
+        <text class="price">¥{{featureSheet.price}}</text>
+      </view>
+      <view class="caption feature-sheet-meta">
+        <text wx:if="{{featureSheet.duration}}">单品时长约 {{featureSheet.duration}} 分钟</text>
+        <text wx:if="{{featureSheet.projectName}}">收录于「{{featureSheet.projectName}}」，可逐步选配</text>
+      </view>
+      <view wx:if="{{featureSheet.efficacy.length}}" class="feature-pills sheet-pills">
+        <text wx:for="{{featureSheet.efficacy}}" wx:for-item="tag" wx:key="*this" class="pill">{{tag}}</text>
+      </view>
+      <view wx:if="{{featureSheet.skins.length}}" class="sheet-skins">
+        <text class="caption">适合肤质</text>
+        <text wx:for="{{featureSheet.skins}}" wx:for-item="skin" wx:key="*this" class="pill pill-skin">{{skin}}</text>
+      </view>
+      <view class="sheet-actions">
+        <button class="button button-secondary" bindtap="closeFeatureSheet">关闭</button>
+        <button class="button" disabled="{{!featureSheet.projectId}}" bindtap="goFeatureConfig">{{featureSheet.projectId ? '去选配 · ' + featureSheet.projectName : '暂未开放选配'}}</button>
+      </view>
+      <view class="caption sheet-hint">单品参考价，最终金额以逐步选配为准</view>
+    </view>
+  </view>
+  <view wx:if="{{scrollHint && !featureSheet}}" class="scroll-hint" hover-class="scroll-hint-hover" bindtap="scrollDown">
+    <view class="scroll-hint-arrow"></view>
+  </view>
+</view>

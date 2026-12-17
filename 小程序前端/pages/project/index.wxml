@@ -1,0 +1,52 @@
+<view wx:if="{{loading}}" class="page state"><text>正在加载项目详情…</text></view>
+<view wx:elif="{{error}}" class="page state">
+  <text>{{error}}</text>
+  <button class="button button-small" bindtap="loadProject">重试</button>
+  <navigator class="button button-secondary button-small" open-type="switchTab" url="/pages/projects/index">返回项目列表</navigator>
+</view>
+<view wx:elif="{{project}}" class="with-action">
+  <view class="page project-page">
+    <view class="project-hero media">
+      <image class="media-image" src="{{project.hero}}" mode="aspectFill" />
+    </view>
+    <view class="title project-title">{{project.name}}</view>
+    <view class="secondary project-summary">{{project.description}}</view>
+    <view class="metrics">
+      <view class="card metric">
+        <view class="caption">工序</view>
+        <view class="metric-value">{{project.steps.length}} 道</view>
+      </view>
+      <view wx:if="{{project.duration !== null}}" class="card metric">
+        <view class="caption">参考时长</view>
+        <view class="metric-value">约 {{project.duration}} 分钟</view>
+      </view>
+      <view wx:if="{{startingPrice}}" class="card metric">
+        <view class="caption">参考起价</view>
+        <view class="metric-value price">¥{{startingPrice}}</view>
+      </view>
+    </view>
+    <view class="row-between process-heading">
+      <view class="section-title">这套护理怎么做</view>
+      <view class="caption">共 {{project.steps.length}} 步</view>
+    </view>
+    <view wx:for="{{project.steps}}" wx:key="id" class="process-step">
+      <view class="step-mark">
+        <text class="step-number">{{item.no}}</text>
+        <view wx:if="{{index + 1 !== project.steps.length}}" class="step-line"></view>
+      </view>
+      <view class="process-copy">
+        <view class="process-name">{{item.name}}</view>
+        <view class="caption">{{item.productCount}} 款可选</view>
+      </view>
+    </view>
+  </view>
+  <view class="action-area">
+    <navigator wx:if="{{project.canConfigure !== false}}" class="button" hover-class="button-hover"
+      url="{{project.needScan ? '/pages/scan-guide/index?id=' : '/pages/config/index?id='}}{{project.id}}">开始选配</navigator>
+    <view wx:else class="caption action-caption">此项目暂不可选配，请查看其他护理项目</view>
+  </view>
+</view>
+<view wx:else class="page state">
+  <view class="section-title">未找到这个护理项目</view>
+  <navigator class="button button-small" open-type="switchTab" url="/pages/projects/index">查看其他项目</navigator>
+</view>

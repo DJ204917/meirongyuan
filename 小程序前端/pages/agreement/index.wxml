@@ -1,0 +1,13 @@
+<view class="page stack agreement-page">
+  <view>
+    <view class="title">{{title}}</view>
+    <view class="caption">本地测试稿</view>
+  </view>
+  <view class="card agreement-body">
+    <view wx:for="{{sections}}" wx:key="title" class="agreement-section">
+      <view class="section-title">{{index + 1}}. {{item.title}}</view>
+      <text user-select="{{true}}">{{item.content}}</text>
+    </view>
+  </view>
+  <navigator open-type="navigateBack" class="button button-secondary" hover-class="button-hover">返回登录页</navigator>
+</view>

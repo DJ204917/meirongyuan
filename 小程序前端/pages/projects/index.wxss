@@ -1,0 +1,6 @@
+@import "../../styles/directions.wxss";
+
+.projects-page { padding-top: 20rpx; }
+.segments { display: flex; gap: 8rpx; background: var(--tint-strong); padding: 8rpx; border-radius: 48rpx; }
+.segment { flex: 1; min-height: 68rpx; border-radius: 38rpx; background: transparent; color: var(--ink-soft); font-size: 27rpx; line-height: 68rpx; }
+.segment-active { background: var(--brand); color: var(--on-dark); font-weight: 600; }

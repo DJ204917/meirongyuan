@@ -1,0 +1,16 @@
+.processing-intro { padding: 40rpx 22rpx; text-align: center; }
+.processing-ring { position: relative; width: 220rpx; height: 220rpx; margin: 0 auto 24rpx; border-radius: 50%; }
+.processing-ring-inner { position: absolute; inset: 12rpx; border-radius: 50%; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4rpx; }
+.processing-meter { color: var(--accent-dark); font-size: 52rpx; font-weight: 700; }
+.processing-phases { padding: 0 22rpx; }
+.phase { padding: 18rpx 0; }
+.phase + .phase { border-top: 2rpx solid var(--line); }
+.phase-left { display: flex; align-items: center; gap: 14rpx; }
+.phase-icon { font-size: 26rpx; }
+.phase-state { font-size: 24rpx; }
+.phase-done { color: var(--muted); }
+.phase-active { color: var(--accent); }
+.phase-wait { color: var(--muted); opacity: .6; }
+.processing-generate { padding: 22rpx; }
+.processing-chips { display: flex; flex-wrap: wrap; gap: 12rpx; margin-top: 12rpx; }
+.processing-dimensions { text-align: center; }

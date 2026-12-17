@@ -1,0 +1,42 @@
+<view class="page stack staff-page">
+  <view wx:if="{{error}}" class="note">{{error}}<button class="button button-small" bindtap="refresh">重试</button></view>
+  <view wx:if="{{loading}}" class="caption">正在读取看板…</view>
+  <block wx:if="{{dashboard}}">
+    <view class="row-between">
+      <picker range="{{stores}}" range-key="name" value="{{storeIndex}}" disabled="{{stores.length < 2}}" bindchange="switchStore">
+        <view class="inline strong">{{dashboard.store.name}}<view wx:if="{{stores.length > 1}}" class="arrow"></view></view>
+      </picker>
+      <picker range="{{ranges}}" value="{{range === 'month' ? 0 : 1}}" bindchange="rangeChange"><view class="gold">{{period}}</view></picker>
+    </view>
+    <view class="card staff-panel">
+      <view class="caption">{{range === 'today' ? '今日' : '本月'}}{{dashboard.hasTurnover ? '成交额' : (dashboard.hasStoreAssets ? '营业额' : '个人业绩')}}</view>
+      <view class="inline"><view class="amount">¥{{dashboard.amount}}</view><text class="link">{{dashboard.growth}}</text></view>
+      <view class="trend">
+        <view wx:for="{{dashboard.graph}}" wx:key="id" class="segment">
+          <view class="shade" style="clip-path: {{item.fill}}; -webkit-clip-path: {{item.fill}}"></view>
+          <view class="curve" style="clip-path: {{item.line}}; -webkit-clip-path: {{item.line}}"></view>
+        </view>
+      </view>
+      <view class="row-between caption"><text>{{dashboard.start}}</text><text>{{dashboard.end}}</text></view>
+    </view>
+    <view class="staff-grid">
+      <view class="stat"><view class="caption">到店人次</view><view class="money">{{dashboard.visits}}</view></view>
+      <view wx:if="{{dashboard.hasTurnover}}" class="stat"><view class="caption">营业额</view><view class="money">¥{{dashboard.verified}}</view></view>
+      <view wx:if="{{dashboard.hasStoreAssets}}" class="stat"><view class="caption">新增会员</view><view class="money">{{dashboard.store.newMembers}}</view></view>
+      <view class="stat"><view class="caption">客单价</view><view class="money">¥{{dashboard.average}}</view></view>
+    </view>
+    <view class="heading row-between"><text class="section-title">项目销量</text><text class="caption">按单量</text></view>
+    <view class="card staff-panel">
+      <view wx:for="{{dashboard.sales}}" wx:key="name" class="sales">
+        <view class="row-between"><text>{{item.name}}</text><text class="strong">{{item.count}} 单</text></view>
+        <view class="rail"><view style="width: {{item.width}}%"></view></view>
+      </view>
+      <view wx:if="{{!dashboard.sales.length}}" class="caption">当前时段暂无已核销订单</view>
+    </view>
+    <view wx:if="{{dashboard.hasStoreAssets}}" class="card staff-panel balance">
+      <view class="row-between"><text>卡余额沉淀（{{dashboard.store.id ? '本店可用' : '全门店'}}）</text><text class="money">¥{{dashboard.balance}}</text></view>
+      <view class="caption">储值含赠送余额 · 次卡未核销 {{dashboard.remaining}} 次</view>
+    </view>
+    <view class="caption">成交额按收款日期统计、已退款不计；营业额与到店人次按到店确认日统计（扫码核销或登记已收现金）。{{stores[0].id === 0 ? '点击左上角门店名称可查看全部门店。' : ''}}</view>
+  </block>
+</view>

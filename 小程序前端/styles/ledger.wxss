@@ -1,0 +1,5 @@
+.ledger-list { padding: 0 22rpx; }
+.ledger-row { padding: 18rpx 0; }
+.ledger-row + .ledger-row { border-top: 2rpx solid var(--line); }
+.ledger-name { font-weight: 600; font-size: 27rpx; }
+.ledger-change { flex: none; }

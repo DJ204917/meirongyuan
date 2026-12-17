@@ -1,0 +1,11 @@
+.comparison, .report-list { padding: 20rpx 24rpx; }
+.comparison-grid { display: flex; justify-content: space-around; align-items: center; margin: 18rpx 0; padding: 16rpx; text-align: center; background: var(--tint); border-radius: var(--card-radius); }
+.water { color: var(--accent-dark); font-size: 46rpx; font-weight: 700; line-height: 1.3; }
+.compare-line { min-height: 62rpx; border-top: 2rpx solid var(--line); font-size: 26rpx; }
+.comparison-note { margin-top: 6rpx; }
+.report-list { padding-top: 2rpx; padding-bottom: 2rpx; }
+.report-link { min-height: 92rpx; }
+.report-link + .report-link { border-top: 2rpx solid var(--line); }
+.scan-next { padding: 22rpx 24rpx; }
+.scan-next-row { align-items: center; gap: 16rpx; }
+.scan-booked { display: flex; flex-direction: column; align-items: flex-end; gap: 10rpx; }

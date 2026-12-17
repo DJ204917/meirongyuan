@@ -1,0 +1,19 @@
+.visit-page { padding-bottom: calc(36rpx + env(safe-area-inset-bottom)); }
+.visit-intro { display: flex; flex-direction: column; gap: 12rpx; padding: 8rpx 4rpx 0; }
+.visit-active { padding: 30rpx; display: flex; flex-direction: column; gap: 14rpx; }
+.visit-when { font-size: 40rpx; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.visit-store { font-size: 28rpx; color: var(--ink-soft); }
+.visit-note { padding-top: 4rpx; }
+.visit-cancel { margin-top: 12rpx; }
+.pill-past { background: var(--tint); color: var(--muted); }
+.visit-form { padding: 8rpx 28rpx; }
+.visit-field { padding: 26rpx 0; border-bottom: 2rpx solid var(--line); }
+.visit-field:last-child { border-bottom: none; }
+.visit-field-block { display: flex; flex-direction: column; gap: 18rpx; }
+.field-label { font-size: 26rpx; color: var(--muted); }
+.field-value { display: flex; align-items: center; font-size: 30rpx; color: var(--ink); font-weight: 600; }
+.slot-row { display: flex; gap: 16rpx; }
+.slot { flex: 1; text-align: center; padding: 20rpx 8rpx; border-radius: 16rpx; border: 2rpx solid var(--line); background: var(--tint); color: var(--ink-soft); font-size: 23rpx; line-height: 1.35; }
+.slot-on { border-color: var(--accent); background: var(--tint-strong); color: var(--accent-dark); font-weight: 600; }
+.visit-input { min-height: 84rpx; padding: 18rpx 22rpx; border-radius: 16rpx; background: var(--tint); font-size: 28rpx; color: var(--ink); }
+.visit-ph { color: var(--muted); }

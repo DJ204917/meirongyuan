@@ -1,0 +1,18 @@
+.scan-page { padding-top: 30rpx; }
+.scan-intro { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.scan-portrait { width: 290rpx; height: 290rpx; border-radius: 50%; padding: 12rpx; margin: 12rpx 0 32rpx; background: var(--tint-strong); }
+.scan-portrait .media-image { border-radius: 50%; }
+.scan-frame { position: absolute; inset: 44rpx 58rpx; border: 2rpx dashed var(--on-dark); border-radius: 46%; }
+.scan-summary { margin-top: 10rpx; }
+.scan-benefits { padding: 8rpx 28rpx; }
+.benefit { display: flex; align-items: center; gap: 14rpx; min-height: 82rpx; font-size: 26rpx; }
+.benefit + .benefit { border-top: 2rpx solid var(--line); }
+.benefit-mark { font-size: 23rpx; color: var(--accent-dark); }
+.scan-actions .button + .button { margin-top: 16rpx; }
+.scan-actions .action-caption { margin-top: 16rpx; }
+.scan-choose-title { margin-top: 8rpx; }
+.scan-choice { display: flex; align-items: center; gap: 20rpx; padding: 18rpx; }
+.scan-choice-media { width: 132rpx; height: 132rpx; border-radius: 18rpx; flex: none; }
+.scan-choice-body { flex: 1; display: flex; flex-direction: column; gap: 8rpx; min-width: 0; }
+.scan-choice-name { font-size: 30rpx; font-weight: 600; color: var(--ink); }
+.scan-choice .arrow { margin-right: 8rpx; }

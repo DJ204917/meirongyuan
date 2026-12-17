@@ -1,0 +1,146 @@
+<view wx:if="{{loading}}" class="page state"><text>正在核对选配清单…</text></view>
+<view wx:elif="{{error}}" class="page state">
+  <text>{{error}}</text>
+  <button class="button button-small" bindtap="editConfiguration">返回选配</button>
+  <button class="button button-secondary button-small" bindtap="loadLiveSummary">重试</button>
+</view>
+<view wx:elif="{{ready}}" class="with-action">
+  <view class="page stack confirm-page">
+    <view wx:if="{{live}}" class="card order-card stack">
+      <view class="section-title">服务门店</view>
+      <picker wx:if="{{stores.length}}" mode="selector" range="{{storeOptions}}" range-key="name"
+        value="{{storeIndex + 1}}" disabled="{{submitting || quoting}}" bindchange="selectStore">
+        <view class="row-between"><text>{{storeIndex >= 0 ? stores[storeIndex].name : '请选择门店'}}</text><view class="arrow"></view></view>
+      </picker>
+      <view wx:else class="caption">暂无可预约门店</view>
+    </view>
+    <view class="card order-card">
+      <view class="row-between order-header">
+        <view class="section-title">{{project.name}}</view>
+        <view class="caption">共 {{items.length}} 步</view>
+      </view>
+      <view wx:for="{{items}}" wx:key="stepNo" class="order-item row-between">
+        <text class="order-number">{{item.stepNo}}</text>
+        <view class="order-item-main">
+          <view class="order-step-name">{{item.stepName}}</view>
+          <view class="caption">{{item.name}}<text wx:if="{{item.duration !== null}}"> · {{item.duration}} 分钟</text></view>
+        </view>
+        <view class="order-price">¥{{item.price}}</view>
+      </view>
+      <view wx:if="{{live && availablePoints > 0}}" class="order-item row-between">
+        <view>使用 {{availablePoints}} 积分（整元抵扣）
+          <view wx:if="{{usingPoints && quoteReady}}" class="caption">抵扣 ¥{{discount}}</view>
+          <view wx:if="{{pointsRetained > 0}}" class="caption">零头 {{pointsRetained}} 积分保留，不足 1 元不可用</view>
+        </view>
+        <switch color="#4A3138" bindchange="changePoints" checked="{{usingPoints > 0}}"
+          disabled="{{submitting || quoting || usingCoupon || (payGroup === 'store' && storeSub !== 'cash')}}" />
+      </view>
+      <view wx:if="{{!staffMode}}" class="order-item row-between coupon-row" bindtap="openCouponSheet">
+        <view>使用优惠券
+          <view class="caption">{{usableCoupons.length ? (usingCoupon ? '已抵扣 ¥' + couponDeduct + ' · 与积分抵扣互斥' : '可用 ' + usableCoupons.length + ' 张 · 与积分抵扣互斥') : '暂无可用券'}}</view>
+        </view>
+        <view class="arrow"></view>
+      </view>
+      <view class="row-between order-total">
+        <view>{{(live && quoteReady) || usingCoupon ? '应付金额' : '合计'}}</view>
+        <view class="price">¥{{total}}</view>
+      </view>
+    </view>
+    <view class="pay-options">
+      <view class="section-title">怎么付</view>
+      <button wx:for="{{methods}}" wx:key="id" data-id="{{item.id}}" bindtap="selectPayment"
+        disabled="{{item.disabled || submitting || quoting}}" hover-class="tap-hover"
+        class="card payment-row row-between {{payGroup === item.id ? 'payment-selected' : ''}}">
+        <view class="payment-main">
+          <view class="payment-name">{{item.name}}</view>
+          <view class="caption">{{item.id === 'store' ? (storeSub === 'cash' ? '到店现金 · 服务完成后登记收款' : storeSub === 'stored-card' ? '储值卡 · 核销时扣卡余额' : '次数卡 · 核销时扣 1 次') : (onlineSub === 'wechat' ? '微信支付 · 下单时立即支付' : '储值卡支付 · 下单时即时扣余额')}}</view>
+        </view>
+        <view class="payment-radio"></view>
+      </button>
+    </view>
+    <view wx:if="{{live && storedCards.length && ((payGroup === 'store' && storeSub === 'stored-card') || (payGroup === 'online' && onlineSub === 'stored'))}}" class="card order-card stack">
+      <view class="section-title">选择储值卡</view>
+      <picker range="{{storedCards}}" range-key="label" value="{{cardIndex}}" disabled="{{submitting || quoting}}" bindchange="selectCard">
+        <view class="row-between card-picker"><text>{{storedCards[cardIndex].label}}</text><view class="arrow"></view></view>
+      </picker>
+      <view wx:if="{{payGroup === 'online'}}" class="caption">下单时即时扣卡 ¥{{cardAmount}}<text wx:if="{{wechatAmount !== '0.00'}}">，余额不足需微信补差 ¥{{wechatAmount}}</text>。卡内赠送余额优先使用。</view>
+      <view wx:else class="caption">核销时扣卡 ¥{{cardAmount}}，卡内赠送余额优先使用。</view>
+    </view>
+    <view wx:if="{{checkoutError}}" class="note" aria-role="alert">{{checkoutError}}</view>
+    <button wx:if="{{live && storeIndex >= 0 && !quoteReady && !quoting}}" class="button button-secondary" bindtap="loadQuote">重新试算</button>
+  </view>
+  <view class="action-area">
+    <view class="confirm-buttons">
+      <button class="button button-secondary edit-button" hover-class="button-hover" bindtap="editConfiguration">返回修改</button>
+      <button class="button finish-button" loading="{{submitting || quoting}}" disabled="{{submitting || quoting || (live && !quoteReady)}}" hover-class="button-hover"
+        bindtap="placeOrder">{{payGroup === 'store' && storeSub === 'times-card' ? '确认下单 · 1 次' : '确认下单 · ¥' + total}}</button>
+    </view>
+    <view wx:if="{{!live}}" class="caption action-caption">{{staffMode ? '演示代客开单 · 到店结算' : payGroup === 'store' ? '演示订单 · 到店结算' : '演示订单 · 线上支付不会扣款'}}</view>
+  </view>
+  <view wx:if="{{subSheet}}" class="sheet-mask" bindtap="closeSheets">
+    <view class="coupon-sheet" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="section-title">{{subSheet === 'store' ? '到店付款方式' : '线上支付方式'}}</view>
+      <view class="caption sheet-caption">{{subSheet === 'store' ? '服务完成后在门店结算' : '下单时立即支付'}}</view>
+      <block wx:if="{{subSheet === 'store'}}">
+        <view wx:for="{{storeSubs}}" wx:key="id" data-id="{{item.id}}" bindtap="chooseStoreSub" hover-class="tap-hover"
+          class="sub-option {{storeSub === item.id ? 'sub-selected' : ''}}">
+          <view class="sub-main"><view class="sub-name">{{item.name}}</view><view class="caption">{{item.description}}</view></view>
+          <view class="option-radio"></view>
+        </view>
+      </block>
+      <block wx:else>
+        <view wx:if="{{storedCards.length > 1}}" class="sheet-picker stack">
+          <view class="caption">选择储值卡</view>
+          <picker range="{{storedCards}}" range-key="label" value="{{cardIndex}}" disabled="{{submitting || quoting}}" bindchange="selectCard">
+            <view class="row-between card-picker"><text>{{storedCards[cardIndex].label}}</text><view class="arrow"></view></view>
+          </picker>
+        </view>
+        <view wx:for="{{onlineSubs}}" wx:key="id" data-id="{{item.id}}" bindtap="chooseOnlineSub" hover-class="tap-hover"
+          class="sub-option {{onlineSub === item.id ? 'sub-selected' : ''}}">
+          <view class="sub-main"><view class="sub-name">{{item.name}}</view><view class="caption">{{item.description}}</view></view>
+          <view class="option-radio"></view>
+        </view>
+      </block>
+    </view>
+  </view>
+  <view wx:if="{{couponSheet}}" class="sheet-mask" bindtap="closeSheets">
+    <view class="coupon-sheet" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="section-title">选择优惠券</view>
+      <view class="caption sheet-caption">单笔限用一张，与积分抵扣互斥</view>
+      <view data-id="none" bindtap="chooseCoupon" hover-class="tap-hover" class="sub-option {{!usingCoupon ? 'sub-selected' : ''}}">
+        <view class="sub-main"><view class="sub-name">不使用优惠券</view></view>
+        <view class="option-radio"></view>
+      </view>
+      <view wx:for="{{usableCoupons}}" wx:key="id" data-id="{{item.id}}" bindtap="chooseCoupon" hover-class="tap-hover"
+        class="sub-option {{usingCoupon && couponId == item.id ? 'sub-selected' : ''}}">
+        <view class="sub-main"><view class="sub-name">{{item.name}}</view><view class="caption">有效期至 {{item.expireText}}</view></view>
+        <view class="coupon-amount">¥{{item.amount}}</view>
+        <view class="option-radio"></view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{comboSheet}}" class="sheet-mask">
+    <view class="coupon-sheet" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="section-title">储值卡余额不足</view>
+      <view class="caption sheet-caption">本单将用储值卡加微信组合支付</view>
+      <view class="combo-lines">
+        <view class="row-between combo-line"><text>储值卡扣款</text><text class="combo-amount">¥{{comboSheet.cardAmount}}</text></view>
+        <view class="row-between combo-line"><text>微信补差</text><text class="combo-amount">¥{{comboSheet.wechatAmount}}</text></view>
+      </view>
+      <view class="caption">卡内赠送余额优先使用，确认后立即下单。</view>
+      <view class="combo-buttons">
+        <button class="button button-secondary combo-cancel" hover-class="button-hover" bindtap="cancelCombo">重新选择</button>
+        <button class="button combo-confirm" loading="{{submitting}}" disabled="{{submitting}}" hover-class="button-hover" bindtap="confirmCombo">确认并下单</button>
+      </view>
+    </view>
+  </view>
+</view>
+<view wx:else class="page state">
+  <view class="section-title">选配尚未完成</view>
+  <navigator wx:if="{{staffMode && !ready}}" class="button button-small" open-type="reLaunch" url="/pages/staff-workbench/index">返回工作台</navigator>
+  <button wx:elif="{{project || live}}" class="button button-small" hover-class="button-hover" bindtap="editConfiguration">继续选配</button>
+  <navigator wx:else class="button button-small" open-type="switchTab" url="/pages/projects/index">查看护理项目</navigator>
+</view>

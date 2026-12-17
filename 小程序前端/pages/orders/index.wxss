@@ -1,0 +1,5 @@
+.preview-order { padding: 22rpx 24rpx; }
+.preview-order .caption { margin-top: 6rpx; }
+.preview-order .paid { color: var(--success); background: var(--success-tint); }
+.order-footer { margin-top: 16rpx; padding-top: 12rpx; border-top: 2rpx solid var(--line); }
+.order-link { color: var(--brand); font-size: 25rpx; }

@@ -1,0 +1,35 @@
+<view class="page stack staff-page">
+  <view class="card scan-box">
+    <view class="scan-symbol"><image src="/assets/tabs/staff-scan.svg" /></view>
+    <view class="section-title">扫描顾客到店码</view>
+    <view class="caption">对准顾客订单核销码，或卡包「去使用」的扣次码</view>
+    <button class="button" bindtap="scan" disabled="{{busy}}">打开相机扫码</button>
+  </view>
+  <view class="card staff-panel staff-search">
+    <input class="staff-input" value="{{query}}" disabled="{{busy}}" bindinput="setQuery" bindconfirm="search" confirm-type="search" placeholder="{{live ? '或输入手机号 / 卡号 / 订单号 / 核销码 / 扣次码' : '或输入手机后四位 / 卡号 / 核销码 / 扣次码'}}" />
+    <button class="button button-small button-secondary" bindtap="search" disabled="{{busy}}">查询</button>
+  </view>
+  <view wx:if="{{message}}" class="note">{{message}}</view>
+  <view wx:if="{{cardUse}}" class="card staff-panel">
+    <view class="row-between staff-panel-heading"><view class="section-title">{{cardUse.display_id || cardUse.member_name}} · {{cardUse.top_name}}次卡</view><text class="pill">剩 {{cardUse.remain_times}} 次</text></view>
+    <view class="caption">卡号 {{cardUse.card_no}} · 扣次凭证 {{cardUse.code}}</view>
+    <button class="button verify-option" bindtap="confirmCardUse" disabled="{{busy}}">确认扣 1 次</button>
+  </view>
+  <view wx:for="{{candidates}}" wx:key="orderNo" wx:for-item="order" class="card staff-panel">
+    <view class="row-between staff-panel-heading"><view class="section-title">{{order.customerId || order.memberName}} · {{order.projectName}}</view><text class="pill">{{order.statusText}}</text></view>
+    <view class="caption">{{order.orderNo}} · ¥{{order.total}}</view>
+    <view wx:if="{{!order.methods.length}}" class="caption">当前订单暂无可用核销方式，请核对支付状态、会员卡余额及适用项目。</view>
+    <button wx:for="{{order.methods}}" wx:key="id" class="button button-secondary verify-option" data-no="{{order.orderNo}}" data-method="{{item.id}}" bindtap="settle" disabled="{{busy}}">{{item.label}}</button>
+  </view>
+  <view class="row-between heading"><view class="section-title">今天已核销</view><text class="caption">{{total}} 笔</text></view>
+  <view class="card">
+    <view wx:for="{{records}}" wx:key="orderNo" class="staff-line row-between">
+      <view><view class="strong">{{item.name}}　<text class="pill">{{item.change}}</text></view>
+        <view class="caption">{{item.projectName}} · {{item.timeText}} · {{item.staff}}</view>
+      </view><text class="verified">已核销</text>
+    </view>
+    <view wx:if="{{!records.length}}" class="caption staff-line">今天暂无核销记录</view>
+    <view wx:if="{{more}}" class="link staff-line" bindtap="moreRecords">加载更多</view>
+  </view>
+  <view class="caption">核销后自动记录会员、项目、扣减方式、服务人员、门店及时间。记录一旦生成不可删除，只能冲正，账目留痕。</view>
+</view>

@@ -1,0 +1,28 @@
+@import "../../styles/ledger.wxss";
+
+.balance-card { padding: 26rpx; }
+.dark-card { background: var(--brand); color: var(--on-dark); }
+.session-card { background: var(--tint-strong); color: var(--ink-soft); }
+.session-card .pill { background: var(--surface); }
+.balance-value { margin: 18rpx 0; font-size: 52rpx; font-weight: 700; }
+.balance-value text { font-size: 29rpx; }
+.balance-meta { font-size: 21rpx; }
+.card-note { text-align: center; }
+.recharge-button { margin-top: 20rpx; width: 100%; color: var(--brand); background: var(--surface); }
+.first-card { margin-top: 8rpx; }
+.recharge-mask { position: fixed; z-index: 20; inset: 0; display: flex; align-items: flex-end; background: rgba(35, 25, 28, .42); padding: 24rpx; box-sizing: border-box; }
+.recharge-sheet { width: 100%; padding: 30rpx; box-sizing: border-box; border-radius: 28rpx; display: flex; flex-direction: column; gap: 24rpx; }
+.recharge-input { min-height: 88rpx; padding: 0 22rpx; border-radius: 14rpx; background: var(--tint); font-size: 34rpx; }
+.low-row { display: flex; align-items: center; justify-content: space-between; margin-top: 18rpx; padding: 14rpx 18rpx; background: var(--surface); border-radius: 14rpx; }
+.low-pill { background: var(--tint-strong); color: var(--accent-dark); }
+.low-row .arrow { margin-right: 0; }
+.use-button { margin-top: 20rpx; width: 100%; }
+.use-sheet { width: 100%; padding: 30rpx; box-sizing: border-box; border-radius: 28rpx; display: flex; flex-direction: column; gap: 20rpx; }
+.use-sheet .qr { align-self: center; width: 320rpx; height: 320rpx; display: flex; flex-direction: column; padding: 34rpx; box-sizing: border-box; background: var(--surface); border: 2rpx solid var(--line); border-radius: 18rpx; }
+.qr-row { flex: 1; display: flex; }
+.qr-pixel { flex: 1; }
+.qr-dark { background: var(--qr-dark); }
+.use-hint { text-align: center; }
+.use-clock { text-align: center; font-size: 34rpx; font-weight: 700; color: var(--accent-dark); letter-spacing: 2rpx; }
+.use-code { text-align: center; letter-spacing: 1rpx; }
+.use-expired { padding: 46rpx 0; display: flex; flex-direction: column; gap: 12rpx; text-align: center; }

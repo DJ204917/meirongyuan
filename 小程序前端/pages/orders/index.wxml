@@ -1,0 +1,19 @@
+<view class="page stack">
+  <navigator wx:for="{{orders}}" wx:key="orderNo" class="card preview-order" url="/pages/order-receipt/index?no={{item.orderNo}}" hover-class="tap-hover">
+    <view class="row-between">
+      <view class="section-title">{{item.projectName}}</view>
+      <text class="pill {{item.status === 'paid' ? 'paid' : ''}}">{{item.statusText}}</text>
+    </view>
+    <view class="caption">{{item.createdText}} · {{item.store}}{{item.simulated ? ' · 模拟支付' : ''}}</view>
+    <view class="row-between order-footer"><view class="price">¥{{item.total}}</view><view class="order-link">查看订单 ›</view></view>
+  </navigator>
+  <view wx:if="{{loading}}" class="note">正在加载订单…</view>
+  <view wx:elif="{{error}}" class="note stack"><text>{{error}}</text><button class="button button-small" bindtap="reload">重试</button></view>
+  <view wx:elif="{{!orders.length}}" class="card state">
+    <view class="section-title">{{emptyTitle}}</view>
+    <navigator wx:if="{{!todo}}" class="button button-small" url="/pages/projects/index" open-type="switchTab">去选护理</navigator>
+    <navigator wx:else class="button button-small" url="/pages/mine/index" open-type="switchTab" hover-class="button-hover">返回我的</navigator>
+  </view>
+  <button wx:if="{{hasMore && !loading && !error}}" class="button button-secondary" bindtap="nextPage">查看更多</button>
+  <navigator wx:if="{{orders.length}}" class="button button-secondary" url="/pages/mine/index" open-type="switchTab" hover-class="button-hover">返回我的</navigator>
+</view>

@@ -1,0 +1,57 @@
+page { background: #ead9d4; }
+.home-banner { height: 360rpx; border-radius: var(--photo-radius); }
+.quick-row { display: flex; margin: -8rpx calc(-1 * var(--page-gutter)) 0; padding: 26rpx 12rpx; background: rgba(255, 250, 247, 0.58); }
+.quick-cell { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 12rpx; }
+.quick-icon { width: 52rpx; height: 52rpx; }
+.quick-label { font-size: 24rpx; color: var(--ink-soft); letter-spacing: 1rpx; }
+.store-meta { display: grid; gap: 4rpx; margin-top: 8rpx; }
+.store-line { display: flex; gap: 14rpx; }
+.store-label { flex: none; }
+.store-value { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.media-video { display: block; width: 100%; height: 100%; }
+.banner-copy { position: absolute; left: 28rpx; right: 28rpx; bottom: 24rpx; color: var(--on-dark); }
+.banner-title { font-size: 34rpx; font-weight: 600; letter-spacing: 2rpx; }
+.banner-subtitle { margin-top: 7rpx; font-size: 22rpx; }
+.tags { display: flex; gap: 12rpx; flex-wrap: wrap; }
+.category-swiper { height: 392rpx; }
+.category-slide { height: 100%; }
+.category-image { height: 252rpx; }
+.category-copy { padding: 20rpx 28rpx 24rpx; }
+.category-copy > view:first-child { flex: 1; min-width: 0; }
+.category-copy .section-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.category-copy .secondary { margin-top: 5rpx; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.category-video-touch { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 2; }
+.carousel-dots { display: flex; justify-content: center; align-items: center; gap: 10rpx; padding: 4rpx 0 18rpx; }
+.carousel-dot { width: 12rpx; height: 12rpx; border-radius: 999rpx; background: rgba(181, 113, 111, 0.32); transition: width 0.2s ease, background 0.2s ease; }
+.carousel-dot.active { width: 28rpx; background: var(--accent); }
+.home-section { display: grid; gap: 16rpx; }
+.section-head { padding: 4rpx 4rpx 0; }
+.feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20rpx; }
+.feature-image { height: 200rpx; }
+.feature-copy { padding: 16rpx 20rpx 20rpx; display: grid; gap: 10rpx; align-content: start; }
+.feature-name { font-size: 26rpx; font-weight: 600; line-height: 1.4; }
+.feature-price { font-size: 30rpx; }
+.feature-pills { display: flex; flex-wrap: wrap; gap: 8rpx; }
+.team-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12rpx; }
+.team-card { display: grid; justify-items: center; gap: 8rpx; padding: 20rpx 8rpx 18rpx; text-align: center; }
+.team-avatar { width: 128rpx; height: 128rpx; border-radius: 50%; }
+.team-name { font-size: 26rpx; font-weight: 600; }
+.team-intro { width: 100%; line-height: 1.45; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.scroll-hint { position: fixed; left: 50%; bottom: calc(28rpx + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 30;
+  width: 76rpx; height: 76rpx; border-radius: 50%; background: rgba(255, 255, 255, 0.82); box-shadow: 0 8rpx 24rpx rgba(46, 34, 38, 0.18);
+  display: flex; align-items: center; justify-content: center; animation: hint-float 1.6s ease-in-out infinite; }
+.scroll-hint-hover { opacity: 0.8; }
+.scroll-hint-arrow { width: 18rpx; height: 18rpx; border-right: 4rpx solid var(--accent-dark); border-bottom: 4rpx solid var(--accent-dark); transform: rotate(45deg) translate(-2rpx, -2rpx); }
+@keyframes hint-float { 0%, 100% { margin-bottom: 0; } 50% { margin-bottom: 10rpx; } }
+.sheet-mask { position: fixed; inset: 0; background: rgba(46, 34, 38, 0.45); z-index: 40; display: flex; align-items: flex-end; }
+.coupon-sheet { width: 100%; background: var(--surface); border-radius: 28rpx 28rpx 0 0; padding: 20rpx 32rpx calc(40rpx + env(safe-area-inset-bottom)); box-shadow: 0 -12rpx 40rpx rgba(46, 34, 38, 0.18); }
+.sheet-handle { width: 72rpx; height: 8rpx; border-radius: 4rpx; background: #eeded8; margin: 0 auto 20rpx; }
+.feature-sheet-media { height: 300rpx; border-radius: 20rpx; }
+.feature-sheet-head { margin-top: 20rpx; }
+.feature-sheet-meta { display: grid; gap: 4rpx; margin-top: 8rpx; }
+.sheet-pills { margin-top: 14rpx; }
+.sheet-skins { display: flex; align-items: center; flex-wrap: wrap; gap: 8rpx; margin-top: 12rpx; }
+.pill-skin { background: var(--tint); color: var(--ink-soft); }
+.sheet-actions { display: flex; gap: 20rpx; margin-top: 24rpx; }
+.sheet-actions .button { flex: 1; }
+.sheet-hint { margin-top: 12rpx; text-align: center; }

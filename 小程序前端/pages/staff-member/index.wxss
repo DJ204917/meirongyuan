@@ -1,0 +1,16 @@
+@import "../../styles/staff.wxss";
+.avatar { flex: none; width: 104rpx; height: 104rpx; border-radius: 50%; background: var(--tint-strong); color: var(--accent); line-height: 104rpx; text-align: center; font-size: 40rpx; }
+.tags { display: flex; flex-wrap: wrap; gap: 10rpx; margin-top: 20rpx; }
+.summary { display: flex; flex-direction: column; gap: 18rpx; }
+.summary text:first-child { flex: none; color: var(--muted); }
+.with-actions { padding-bottom: calc(164rpx + env(safe-area-inset-bottom)); }
+.profile-actions { background: white; position: fixed; z-index: 3; bottom: 0; right: 0; left: 0; padding: 22rpx 32rpx calc(22rpx + env(safe-area-inset-bottom)); border-top: 2rpx solid var(--line); }
+.profile-actions .button { font-size: 28rpx; }
+.tags .pill { background: white; border: 2rpx solid #e1c5bb; color: var(--muted); }
+.stat:last-child .money { color: var(--accent); }
+.summary .row-between:last-child text:last-child { color: #c4868f; }
+.summary text:first-child { font-size: 21rpx; }
+.recharge-mask { position: fixed; z-index: 20; inset: 0; display: flex; align-items: flex-end; background: rgba(35, 25, 28, .42); padding: 24rpx; box-sizing: border-box; }
+.recharge-sheet { width: 100%; padding: 30rpx; box-sizing: border-box; border-radius: 28rpx; display: flex; flex-direction: column; gap: 24rpx; }
+.recharge-field { display: flex; flex-direction: column; gap: 12rpx; }
+.recharge-picker, .recharge-field input { min-height: 82rpx; padding: 0 22rpx; border-radius: 14rpx; background: var(--surface-soft); display: flex; align-items: center; }

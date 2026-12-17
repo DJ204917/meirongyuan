@@ -1,0 +1,41 @@
+<view class="page stack">
+  <view wx:if="{{live && appointment && appointment.due}}" class="note due-banner">
+    <view>面诊预约已到期（{{appointment.due_date}} · {{appointment.store_name}}），建议尽快复查。</view>
+    <navigator class="button button-small" open-type="switchTab" url="/pages/projects/index" hover-class="button-hover">去选项目</navigator>
+  </view>
+  <view wx:if="{{comparison}}" class="card comparison">
+    <view class="section-title">最近两次对比</view>
+    <view class="caption">{{comparison.previous.date}} → {{comparison.current.date}}</view>
+    <view class="comparison-grid">
+      <view><text class="caption">上次水分</text><view class="water">{{comparison.previous.water}}%</view></view>
+      <text class="secondary">→</text>
+      <view><text class="caption">本次水分</text><view class="water">{{comparison.current.water}}%</view></view>
+    </view>
+    <view class="compare-line row-between"><text>毛孔粗大</text><text>{{live ? comparison.pore : comparison.previous.pore + ' → ' + comparison.current.pore}}</text></view>
+    <view class="compare-line row-between"><text>肤色暗沉</text><text>{{live ? comparison.dull : comparison.previous.dull + ' → ' + comparison.current.dull}}</text></view>
+    <view class="note comparison-note">
+      <view>{{live ? comparison.conclusion : (comparison.delta === 0 ? '样例水分无变化' : '样例水分变动 ' + comparison.delta + ' 个百分点')}}</view>
+      <view class="caption">{{comparison.advice}}</view>
+    </view>
+  </view>
+  <view wx:if="{{live}}" class="card scan-next">
+    <view class="row-between scan-next-row">
+      <view><view>下次建议检测：{{suggestedLabel}}</view><view class="caption">间隔 3 个月，结果可与本次直接对比</view></view>
+      <button wx:if="{{!appointment}}" class="button button-small" bindtap="book" loading="{{booking}}" hover-class="button-hover">预约</button>
+      <view wx:else class="scan-booked">
+        <view class="pill">已预约 · {{appointment.due_date}}</view>
+        <button class="button button-small button-secondary" bindtap="cancel" hover-class="button-hover">取消</button>
+      </view>
+    </view>
+  </view>
+  <view class="row-between"><view class="section-title">历史报告</view><text class="caption">{{live ? '共 ' : '演示 · '}}{{reports.length}} 份</text></view>
+  <view wx:if="{{error}}" class="note">{{error}} <button class="button button-small" bindtap="refresh">重试</button></view>
+  <view wx:if="{{loading}}" class="caption">正在加载面诊记录…</view>
+  <view class="card report-list">
+    <navigator wx:for="{{reports}}" wx:key="id" url="/pages/scan-report/index?report={{item.id}}" class="report-link row-between" hover-class="tap-hover">
+      <view><view>{{item.type}}</view><view class="caption">{{item.date}} · 水分 {{item.water}}%</view></view><view class="arrow"></view>
+    </navigator>
+    <view wx:if="{{!reports.length && !error && !loading}}" class="state"><view class="secondary">还没有面诊记录</view></view>
+  </view>
+  <navigator wx:if="{{!live}}" class="button" url="/pages/scan-guide/index?id=face-basic" hover-class="button-hover">体验面部检测</navigator>
+</view>

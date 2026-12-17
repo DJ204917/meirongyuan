@@ -1,0 +1,85 @@
+<view class="page stack staff-page {{profile ? 'with-actions' : ''}}">
+  <view wx:if="{{error}}" class="note">{{error}}</view>
+  <view wx:if="{{loading}}" class="caption">加载中…</view>
+  <block wx:if="{{profile}}">
+    <view class="card staff-panel">
+      <view class="inline" bindtap="backToList" aria-label="返回会员列表">
+        <image wx:if="{{profile.avatar}}" class="avatar" src="{{profile.avatar}}" mode="aspectFill"/>
+        <view wx:else class="avatar">{{profile.initial}}</view>
+        <view class="grow"><view class="strong">{{profile.name}}　<text class="pill">{{profile.level}}</text></view>
+          <view wx:if="{{profile.displayId}}" class="caption">顾客 ID {{profile.displayId}}</view>
+          <view class="caption"><text wx:if="{{profile.age}}">{{profile.age}} 岁 · </text><text wx:if="{{profile.birthday}}">{{profile.birthday}}生日 · </text>{{profile.mobile || '暂无手机号'}}</view>
+        </view><view class="arrow"></view>
+      </view>
+      <view wx:if="{{profile.skin.length}}" class="tags"><text wx:for="{{profile.skin}}" wx:key="*this" class="pill">{{item}}</text></view>
+    </view>
+    <view wx:if="{{!live || profile.hasAssets}}" class="staff-grid">
+      <view class="stat"><view class="caption">储值余额</view><view class="money">¥{{profile.balanceText}}</view></view>
+      <view class="stat"><view class="caption">次卡剩余</view><view class="money">{{profile.sessions}} 次</view></view>
+      <view class="stat"><view class="caption">积分</view><view class="money">{{profile.points}}</view></view>
+    </view>
+    <view class="card staff-panel summary">
+      <view class="row-between"><text>累计消费</text><text class="strong">¥{{profile.spentText}}</text></view>
+      <view class="row-between"><text>到店次数</text><text class="strong">{{profile.visits}} 次</text></view>
+      <view class="row-between"><text>最近到店</text><text>{{profile.recent || '暂无记录'}}</text></view>
+    </view>
+    <view class="row-between heading"><text class="section-title">近期记录</text>
+      <text class="caption" bindtap="toggleHistory">{{showAll ? '收起流水' : '全部流水'}}</text>
+    </view>
+    <view class="card">
+      <view wx:if="{{profile.report}}" class="staff-line row-between" bindtap="toggleReport">
+        <view>面诊报告 · {{profile.report.type}}<view class="caption">{{profile.report.date}}<text wx:if="{{profile.report.water != null}}"> · 水分 {{profile.report.water}}%</text></view></view>
+        <text class="link">{{showReport ? '收起' : '查看'}}</text>
+      </view>
+      <view wx:if="{{showReport && profile.report}}" class="note">{{profile.report.summary}} {{profile.report.advice}}</view>
+      <block wx:for="{{profile.history}}" wx:key="id">
+        <view wx:if="{{showAll || index < 2}}" class="staff-line row-between">
+          <view>{{item.name}}<view class="caption">{{item.time}} · {{item.staff}} · {{item.change}}</view></view>
+          <text class="link">{{item.label || item.change}}</text>
+        </view>
+      </block>
+      <view wx:if="{{!profile.history.length && !profile.report}}" class="caption staff-line">暂无服务记录</view>
+      <view wx:if="{{showAll && moreHistory}}" class="staff-line link" bindtap="nextHistory">加载更多流水</view>
+    </view>
+    <view class="staff-grid profile-actions">
+      <navigator wx:if="{{!live || profile.canVerify}}" class="button button-secondary" url="/pages/staff-verify/index?member={{profile.id}}">扣次核销</navigator>
+      <button wx:if="{{live && profile.canRecharge}}" class="button button-secondary" bindtap="openRecharge">会员充值</button>
+      <button class="button" bindtap="startOrder">为她开单</button>
+    </view>
+    <view wx:if="{{projects.length}}" class="card" id="projects">
+      <view class="staff-line strong">选择护理项目</view>
+      <view wx:for="{{projects}}" wx:key="id" class="staff-line row-between" data-id="{{item.id}}" bindtap="openProject">
+        <text>{{item.name}}</text><text class="caption">¥{{item.price_from}} 起</text>
+      </view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="section-title">{{mode === 'order' ? '选择开单会员' : '查询本店会员'}}</view>
+    <view class="card staff-search staff-panel">
+      <input class="staff-input" value="{{query}}" bindinput="setQuery" bindconfirm="search" confirm-type="search" placeholder="{{live ? 'ID / 姓名 / 手机号 / 卡号 / 会员号' : '姓名 / 手机后四位 / 卡号'}}" />
+      <button class="button button-small" bindtap="search">查询</button>
+    </view>
+    <view class="card staff-panel">
+      <button wx:for="{{members}}" wx:key="id" class="staff-line staff-record row-between" data-id="{{item.id}}" bindtap="openMember">
+        <view>{{item.name}} <text class="pill">{{item.level}}</text><view wx:if="{{item.displayId}}" class="caption">顾客 ID {{item.displayId}}</view><view class="caption">{{item.mobile}}</view></view><view class="arrow"></view>
+      </button>
+      <view wx:if="{{!members.length && !loading && !error}}" class="state"><view class="secondary">没有找到符合条件的会员</view></view>
+      <button wx:if="{{hasMore}}" class="button button-small button-secondary" bindtap="nextPage">加载更多</button>
+    </view>
+  </block>
+</view>
+<view wx:if="{{showRecharge}}" class="recharge-mask" catchtap="closeRecharge">
+  <view class="card recharge-sheet" catchtap="stopTap">
+    <view class="row-between"><text class="section-title">会员储值卡充值</text><text class="caption" bindtap="closeRecharge">关闭</text></view>
+    <view wx:if="{{rechargeCards.length > 1}}" class="recharge-field">
+      <text class="caption">选择储值卡</text>
+      <picker range="{{rechargeCards}}" range-key="label" value="{{rechargeIndex}}" bindchange="selectRechargeCard">
+        <view class="recharge-picker">{{rechargeCards[rechargeIndex].label}}　›</view>
+      </picker>
+    </view>
+    <view class="recharge-field"><text class="caption">充值金额（¥1–¥5,000）</text>
+      <input type="digit" value="{{rechargeAmount}}" bindinput="setRechargeAmount" placeholder="输入金额，不含赠送" /></view>
+    <view class="caption">本地模拟充值，不会实际收款，也不赠送余额。</view>
+    <button class="button" loading="{{recharging}}" disabled="{{recharging}}" bindtap="submitRecharge">确认充值</button>
+  </view>
+</view>

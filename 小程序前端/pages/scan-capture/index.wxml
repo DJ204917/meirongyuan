@@ -1,0 +1,43 @@
+<view wx:if="{{project}}" class="with-action {{live ? 'capture-dark' : ''}}">
+  <view class="page stack capture">
+    <view class="note capture-hint">请正对镜头，光线均匀，不要戴眼镜</view>
+    <picker wx:if="{{live && stores.length}}" mode="selector" range="{{storeOptions}}" value="{{storeIndex < 0 ? 0 : storeIndex}}" disabled="{{uploading}}" bindchange="chooseStore">
+      <view class="card scan-store row-between"><text>服务门店</text><text>{{storeIndex >= 0 ? storeOptions[storeIndex] : '请选择门店'}}　›</text></view>
+    </picker>
+    <view class="capture-preview">
+      <camera wx:if="{{live && !photo}}" class="capture-camera" device-position="{{device}}" flash="off" frame-size="medium" binderror="cameraError"></camera>
+      <image wx:elif="{{live}}" src="{{photo}}" mode="aspectFill" />
+      <image wx:else src="/assets/photos/scan-guide.jpg" mode="aspectFill" />
+      <view wx:if="{{!scanning}}" class="capture-guide"></view>
+      <view wx:if="{{scanning}}" class="scan-fx">
+        <view class="scan-oval"></view>
+        <view class="scan-beam"></view>
+      </view>
+    </view>
+    <view wx:if="{{scanning}}" class="capture-status scan-caption">AI 扫描面部中…</view>
+    <view wx:if="{{live && !photo}}" class="capture-status">{{lightText}} · 请面部居中</view>
+    <view wx:if="{{live && !photo}}" class="capture-controls">
+      <button class="capture-side" hover-class="button-hover" bindtap="chooseAlbum">相册</button>
+      <button class="shutter" hover-class="shutter-hover" bindtap="takePhoto" aria-label="拍摄正面照片"></button>
+      <button class="capture-side" hover-class="button-hover" bindtap="flip">↺</button>
+    </view>
+    <checkbox-group wx:if="{{live}}" bindchange="agree">
+      <label class="card scan-consent"><checkbox value="agree" checked="{{agreed}}" disabled="{{uploading || scanning}}" color="#56383e" />
+        <text>我同意将本次面部照片发送给第三方 AI 大模型分析计算，检测后原图自动删除。</text>
+      </label>
+    </checkbox-group>
+    <view wx:else class="caption capture-note">当前使用示例照片体验。</view>
+    <view wx:if="{{error}}" class="note" aria-role="alert">{{error}}</view>
+  </view>
+  <view class="action-area capture-actions">
+    <block wx:if="{{live}}">
+      <button wx:if="{{photo}}" class="button" bindtap="submitPhoto" loading="{{uploading}}" disabled="{{uploading || scanning || !agreed}}" hover-class="button-hover">开始 AI 检测</button>
+      <button wx:if="{{photo}}" class="button button-secondary" bindtap="retake" disabled="{{uploading || scanning}}">重新拍摄</button>
+    </block>
+    <button wx:else class="button" bindtap="useSample" disabled="{{scanning}}" hover-class="button-hover">使用示例照片</button>
+    <button class="button button-secondary" bindtap="skip" disabled="{{uploading || scanning}}" hover-class="button-hover">跳过，直接选项目</button>
+  </view>
+</view>
+<view wx:else class="page state"><view class="section-title">{{error || '请选择面部护理项目'}}</view>
+  <navigator class="button button-small" open-type="switchTab" url="/pages/projects/index">查看护理项目</navigator>
+</view>

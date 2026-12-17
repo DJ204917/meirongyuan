@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/splash/index",
+    "pages/login/index",
+    "pages/agreement/index",
+    "pages/home/index",
+    "pages/projects/index",
+    "pages/mine/index",
+    "pages/profile-edit/index",
+    "pages/category/index",
+    "pages/project/index",
+    "pages/scan-guide/index",
+    "pages/config/index",
+    "pages/order-confirm/index",
+    "pages/order-receipt/index",
+    "pages/orders/index",
+    "pages/cards/index",
+    "pages/member-benefit/index",
+    "pages/visit-appointment/index",
+    "pages/coupons/index",
+    "pages/messages/index",
+    "pages/consumption/index",
+    "pages/points-mall/index",
+    "pages/scan-history/index",
+    "pages/scan-capture/index",
+    "pages/scan-processing/index",
+    "pages/scan-report/index",
+    "pages/staff-workbench/index",
+    "pages/staff-member/index",
+    "pages/staff-verify/index",
+    "pages/staff-followup/index",
+    "pages/staff-dashboard/index",
+    "pages/staff-settings/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "糖块美学",
+    "navigationBarBackgroundColor": "#FAF0EB",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FAF0EB"
+  },
+  "tabBar": {
+    "color": "#8A7679",
+    "selectedColor": "#4A3138",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "首页", "iconPath": "assets/tabs/home.png", "selectedIconPath": "assets/tabs/home-active.png" },
+      { "pagePath": "pages/projects/index", "text": "项目", "iconPath": "assets/tabs/projects.png", "selectedIconPath": "assets/tabs/projects-active.png" },
+      { "pagePath": "pages/mine/index", "text": "我的", "iconPath": "assets/tabs/mine.png", "selectedIconPath": "assets/tabs/mine-active.png" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

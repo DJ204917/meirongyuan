@@ -1,0 +1,32 @@
+page {
+  --bg: #faf0eb;
+  --surface: #ffffff;
+  --chrome: #ead9d4;
+  --ink: #2e2226;
+  --ink-soft: #4a3739;
+  --muted: #8a7679;
+  --line: #efe0db;
+  --tint: #fdf6f3;
+  --tint-strong: #f8e2da;
+  --brand: #4a3138;
+  --brand-light: #5c4048;
+  --accent: #b5716f;
+  --accent-dark: #8e4f4d;
+  --on-dark: #fbf3f0;
+  --success: #4f6357;
+  --success-tint: #f1f3f1;
+  --qr-dark: #000000;
+  --splash-ink: #1a1315;
+  --splash-accent: #e9bbb1;
+  --splash-muted: #d9afa8;
+  --splash-overlay: linear-gradient(180deg, rgba(16, 15, 11, .8), rgba(22, 28, 24, .46) 46%, rgba(12, 12, 9, .9));
+  --photo-scrim: linear-gradient(0deg, rgba(22, 17, 12, .76), rgba(22, 17, 12, .30) 40%, transparent 80%);
+  --page-gutter: 28rpx;
+  --card-radius: 24rpx;
+  --photo-radius: 28rpx;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+}

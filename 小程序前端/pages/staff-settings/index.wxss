@@ -1,0 +1,8 @@
+@import "../../styles/staff.wxss";
+.mark { width: 72rpx; height: 72rpx; line-height: 72rpx; text-align: center; color: var(--accent); background: var(--tint-strong); border-radius: 20rpx; font-size: 30rpx; }
+.staff-line .caption { margin-top: 5rpx; }
+.staff-line switch { transform: scale(.8); transform-origin: right; }
+.field-label { font-size: 23rpx; color: var(--muted); margin-bottom: 10rpx; }
+.field input, .field picker, .field textarea { width: 100%; min-height: 54rpx; font-size: 28rpx; }
+.checks { display: flex; gap: 12rpx; flex-wrap: wrap; }
+.checks checkbox { transform: scale(.8); }

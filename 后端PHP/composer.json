@@ -1,0 +1,29 @@
+{
+    "name": "tangkuai/beauty-api",
+    "description": "糖块美学门店系统后端",
+    "type": "project",
+    "require": {
+        "php": "^8.1",
+        "ext-curl": "*",
+        "ext-gd": "*",
+        "ext-mbstring": "*",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "predis/predis": "^3.0",
+        "topthink/framework": "~8.1.4",
+        "topthink/think-multi-app": "^1.1.1",
+        "topthink/think-orm": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "app\\": "app/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": ["@php think service:discover"]
+    },
+    "config": {
+        "preferred-install": "dist",
+        "sort-packages": true
+    }
+}

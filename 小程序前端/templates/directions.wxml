@@ -1,0 +1,30 @@
+<template name="directions">
+  <block wx:for="{{directions}}" wx:key="id">
+    <navigator class="card direction-card" url="{{item.url}}" hover-class="tap-hover">
+      <view class="media direction-media">
+        <image class="media-image" src="{{item.cover}}" mode="aspectFill" lazy-load />
+        <view class="scrim"></view>
+        <view class="direction-overlay">
+          <view class="direction-title">{{item.direction}}</view>
+          <view class="direction-subtitle">{{item.headline}}</view>
+        </view>
+      </view>
+      <view class="direction-footer row-between">
+        <text class="secondary direction-detail">{{item.blurb}}</text>
+        <text class="button button-small direction-enter">进入</text>
+      </view>
+    </navigator>
+  </block>
+  <view wx:if="{{directions.length === 0}}" class="state">
+    <text class="section-title">暂时没有可选项目</text>
+    <navigator class="button button-small" open-type="switchTab" url="/pages/home/index">返回首页</navigator>
+  </view>
+  <view wx:if="{{guideUrl}}" class="note row-between">
+    <view>
+      <view class="guide-title">不确定该选哪个？</view>
+      <view class="caption">先了解面部检测，再选护理项目</view>
+    </view>
+    <navigator class="button button-secondary button-small direction-enter" hover-class="button-hover"
+      url="{{guideUrl}}">了解面部检测</navigator>
+  </view>
+</template>

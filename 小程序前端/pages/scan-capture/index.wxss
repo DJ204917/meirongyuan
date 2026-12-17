@@ -1,0 +1,22 @@
+.capture { padding-top: 24rpx; }
+.capture-preview { position: relative; align-self: center; width: 540rpx; height: 620rpx; max-width: 100%; border-radius: var(--photo-radius); overflow: hidden; background: var(--chrome); }
+.capture-preview image, .capture-camera { width: 100%; height: 100%; }
+.capture-guide { position: absolute; inset: 12% 19%; border: 3rpx dashed var(--on-dark); border-radius: 48%; }
+.capture-note { text-align: center; }
+.capture-actions .button + .button { margin-top: 14rpx; }
+.scan-store { padding: 22rpx; }
+.scan-consent { display: flex; align-items: flex-start; padding: 24rpx; gap: 16rpx; font-size: 25rpx; line-height: 1.5; }
+.capture-dark { background: #241b1e; }
+.capture-dark .capture-hint { background: rgba(251, 243, 240, .12); color: #fbf3f0; }
+.capture-status { text-align: center; color: #fbf3f0; font-size: 24rpx; }
+.capture-controls { display: flex; align-items: center; justify-content: center; gap: 64rpx; padding: 8rpx 0; }
+.capture-side { min-width: 112rpx; padding: 12rpx 20rpx; border-radius: 999rpx; background: rgba(251, 243, 240, .16); color: #fbf3f0; font-size: 24rpx; line-height: 1.4; }
+.shutter { width: 124rpx; height: 124rpx; padding: 0; border-radius: 50%; background: #fbf3f0; border: 10rpx solid rgba(251, 243, 240, .35); }
+.shutter-hover { opacity: .8; }
+.scan-fx { position: absolute; inset: 0; }
+.scan-oval { position: absolute; inset: 12% 19%; border: 3rpx solid #4da3ff; border-radius: 48%; box-shadow: 0 0 24rpx rgba(77, 163, 255, .75), inset 0 0 32rpx rgba(77, 163, 255, .45); animation: scan-pulse 1.8s ease-in-out; }
+.scan-beam { position: absolute; left: 16%; right: 16%; height: 48rpx; background: linear-gradient(180deg, transparent, rgba(77, 163, 255, .28) 60%, rgba(156, 210, 255, .9)); border-bottom: 4rpx solid #4da3ff; box-shadow: 0 6rpx 24rpx rgba(77, 163, 255, .55); animation: scan-sweep 1.8s linear; }
+.scan-caption { color: #1f6fbf; }
+.capture-dark .scan-caption { color: #9cd2ff; }
+@keyframes scan-sweep { from { top: 12%; } to { top: 82%; } }
+@keyframes scan-pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }

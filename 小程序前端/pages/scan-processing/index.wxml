@@ -1,0 +1,32 @@
+<view wx:if="{{project}}" class="page stack">
+  <view class="processing-intro">
+    <view class="processing-ring" style="background: conic-gradient(var(--accent) {{progress}}%, var(--tint-strong) 0)">
+      <view class="processing-ring-inner">
+        <view class="processing-meter">{{progress}}%</view>
+        <view class="caption">{{failed ? '失败' : '识别中'}}</view>
+      </view>
+    </view>
+    <view class="title">{{failed ? '暂时无法显示报告' : (live ? '正在分析你的皮肤状态' : '正在生成示例报告')}}</view>
+    <view class="caption">{{message || statusText || (live ? '约需 8 秒，请不要关闭页面' : '面部检测体验')}}</view>
+  </view>
+  <view class="card processing-phases">
+    <view wx:for="{{phases}}" wx:key="*this" class="phase row-between">
+      <view class="phase-left">
+        <text class="phase-icon {{index < phase ? 'phase-done' : index === phase ? 'phase-active' : 'phase-wait'}}">{{index < phase ? '✓' : index === phase ? '◉' : '○'}}</text>
+        <text>{{item}}</text>
+      </view>
+      <text class="phase-state {{index < phase ? 'phase-done' : index === phase ? 'phase-active' : 'phase-wait'}}">{{index < phase ? '完成' : index === phase ? '进行中' : '等待'}}</text>
+    </view>
+  </view>
+  <view class="card processing-generate">
+    <view class="caption">本次将生成</view>
+    <view class="processing-chips"><text class="pill">肤质结论</text><text class="pill">问题项</text><text class="pill">水分与胶原</text><text class="pill">护理建议</text></view>
+  </view>
+  <view class="caption processing-dimensions">识别维度：肤质 · 纹理 · 痘痘 · 毛孔 · 色斑 · 红血丝 · 黑头 · 肤色暗沉</view>
+  <button wx:if="{{failed}}" class="button" bindtap="retry" hover-class="button-hover">{{live ? '重新拍摄' : '重试'}}</button>
+  <button class="button button-secondary" bindtap="skip" hover-class="button-hover">跳过，直接选项目</button>
+</view>
+<view wx:else class="page state">
+  <view class="section-title">未找到检测任务</view>
+  <navigator class="button button-small" url="/pages/scan-history/index">查看面诊记录</navigator>
+</view>

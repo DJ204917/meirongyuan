@@ -1,0 +1,7 @@
+@import "../../styles/staff.wxss";
+.scan-box { display: flex; flex-direction: column; align-items: center; padding: 44rpx 32rpx; gap: 10rpx; text-align: center; }
+.scan-symbol { width: 152rpx; height: 152rpx; display: flex; align-items: center; justify-content: center; border-radius: 40rpx; background: var(--brand); margin-bottom: 16rpx; }
+.scan-symbol image { height: 52rpx; width: 52rpx; }
+.scan-box .button { margin-top: 22rpx; }
+.verify-option { margin-top: 12rpx; }
+.verified { color: var(--success); font-size: 23rpx; flex: none; }

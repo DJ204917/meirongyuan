@@ -1,0 +1,67 @@
+<view wx:if="{{loading}}" class="page state"><text>正在加载护理项目…</text></view>
+<view wx:elif="{{error}}" class="page state">
+  <text>{{error}}</text><button class="button button-small" bindtap="loadProject">重试</button>
+</view>
+<view wx:elif="{{project}}" class="with-action">
+  <view class="page stack scan-page">
+    <view class="scan-intro">
+      <view class="scan-portrait media">
+        <image class="media-image" src="/assets/photos/scan-guide.jpg" mode="aspectFill" />
+        <view class="scan-frame"></view>
+      </view>
+      <view class="title">先做一次面部检测？</view>
+      <view class="secondary scan-summary">
+        <view>拍一张正面照，了解肤质与皮肤状态，</view>
+        <view>再按结果选择本次的护理搭配</view>
+      </view>
+    </view>
+    <view class="card scan-benefits">
+      <view class="benefit"><text class="benefit-mark">✓</text><text>从 8 个维度了解皮肤状态</text></view>
+      <view class="benefit"><text class="benefit-mark">✓</text><text>报告保留在档案中，便于下次对比</text></view>
+      <view class="benefit"><text class="benefit-mark">✓</text><text>选配时按检测结果标记推荐项目</text></view>
+    </view>
+  </view>
+  <view class="action-area scan-actions">
+    <button class="button" hover-class="button-hover" bindtap="startDetection">{{live ? '开始检测' : '体验面部检测'}}</button>
+    <button class="button button-secondary" hover-class="button-hover" bindtap="skipDetection">跳过，直接选产品</button>
+    <view class="caption action-caption">{{live ? '检测结果为图像分析参考，不作为医疗诊断依据' : '检测结果仅供日常护理参考'}}</view>
+  </view>
+</view>
+<view wx:else class="with-action">
+  <view class="page stack scan-page">
+    <view class="scan-intro">
+      <view class="scan-portrait media">
+        <image class="media-image" src="/assets/photos/scan-guide.jpg" mode="aspectFill" />
+        <view class="scan-frame"></view>
+      </view>
+      <view class="title">面部检测</view>
+      <view class="secondary scan-summary">
+        <view>拍一张正面照，了解肤质与皮肤状态，</view>
+        <view>再按结果选择本次的护理搭配</view>
+      </view>
+    </view>
+    <view class="card scan-benefits">
+      <view class="benefit"><text class="benefit-mark">✓</text><text>从 8 个维度了解皮肤状态</text></view>
+      <view class="benefit"><text class="benefit-mark">✓</text><text>报告保留在档案中，便于下次对比</text></view>
+      <view class="benefit"><text class="benefit-mark">✓</text><text>选配时按检测结果标记推荐项目</text></view>
+    </view>
+    <view class="section-title scan-choose-title">选择要检测的护理项目</view>
+    <view wx:if="{{choicesLoading}}" class="caption">正在加载可检测项目…</view>
+    <view wx:elif="{{choicesError}}" class="note">{{choicesError}} <button class="button button-small" bindtap="loadChoices">重试</button></view>
+    <block wx:else>
+      <navigator wx:for="{{choices}}" wx:key="id" class="card scan-choice" url="/pages/scan-capture/index?id={{item.id}}" hover-class="tap-hover">
+        <view class="media scan-choice-media"><image class="media-image" src="{{item.cover}}" mode="aspectFill" lazy-load /></view>
+        <view class="scan-choice-body">
+          <view class="scan-choice-name">{{item.name}}</view>
+          <view class="caption">{{item.tagline}}</view>
+        </view>
+        <view class="arrow"></view>
+      </navigator>
+      <view wx:if="{{!choices.length}}" class="card state">暂无可检测的护理项目</view>
+    </block>
+  </view>
+  <view class="action-area scan-actions">
+    <navigator class="button button-secondary" open-type="switchTab" url="/pages/projects/index" hover-class="button-hover">浏览全部护理项目</navigator>
+    <view class="caption action-caption">{{live ? '检测结果为图像分析参考，不作为医疗诊断依据' : '检测结果仅供日常护理参考'}}</view>
+  </view>
+</view>
