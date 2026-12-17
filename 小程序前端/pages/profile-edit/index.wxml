@@ -24,7 +24,7 @@
         </picker>
       </view>
       <view class="row-between">
-        <view class="secondary">生日用于门店生日提醒与 80 元生日优惠券领取。</view>
+        <view class="secondary">生日用于门店生日提醒与生日优惠券领取。</view>
         <button wx:if="{{birthday}}" class="link-button" bindtap="clearBirthday" disabled="{{saving}}" hover-class="tap-hover">清空</button>
       </view>
     </view>
